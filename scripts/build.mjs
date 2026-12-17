@@ -34,7 +34,7 @@ function paper(p, isGithub = false) {
   <h3>${pdf(rich(p.display_title || p.title))}</h3>
   <p class="meta">${meta}</p>
   <div class="paper-links">${links}<details><summary>Abstract</summary>
-  <div class="abstract">${rich(p.display_abstract || p.abstract)}</div></details></div>
+  <div class="abstract">${(p.display_abstract || p.abstract).split(/\n\n+/).map(rich).join('<br><br>')}</div></details></div>
 </li>`;
 }
 const html = `<!doctype html>
