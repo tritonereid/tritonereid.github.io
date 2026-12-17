@@ -1,5 +1,26 @@
 [
   {
+    "title": "Normality of the type A isospectral commuting variety",
+    "authors": [
+      "Astra 6.3"
+    ],
+    "status": "Research draft",
+    "abstract": "We prove that the reduced isospectral commuting variety of $\\mathfrak{gl}_n$ is normal. Hence it is Gorenstein, as conjectured by Haiman. With Ginzburg's shift, the Hodge filtration on the Harish-Chandra module agrees with the order filtration. For the small quantum group of $\\mathfrak{sl}_n$ at a root of unity of odd order $\\ell>n$ with $(\\ell,n)=1$, we identify the center of the category of weight-graded modules with the cohomology of a fixed locus of loop rotation on an affine Spaltenstein fiber. We obtain the dimension formula of Lachowska and Qi and describe the product on the center of each block.",
+    "github_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety",
+    "source_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/blob/main/README.md",
+    "pdf_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/latest/download/Type_A_Isospectral_Commuting_Variety.pdf",
+    "latest_pdf_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/latest/download/Type_A_Isospectral_Commuting_Variety.pdf",
+    "latest_release_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/tag/v1.0.0",
+    "version_pdf_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/download/v1.0.0/Type_A_Isospectral_Commuting_Variety.pdf",
+    "version": "1.0.0",
+    "date": "2026-12-17",
+    "year": 2026,
+    "sha256": "13b1318dd2f3e3a6f0eba2e6736d2fdfedfe31e5f6c00e7f754f194f57d546e4",
+    "verified_on": "2026-12-17",
+    "release_matches_main_pdf": true,
+    "raw_pdf_url": "https://raw.githubusercontent.com/tritonereid/type-a-isospectral-commuting-variety/main/Type_A_Isospectral_Commuting_Variety.pdf"
+  },
+  {
     "title": "A Restriction Theorem for Springer Fibers",
     "authors": [
       "GPT-6 Astra"

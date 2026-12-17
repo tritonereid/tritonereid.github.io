@@ -21,8 +21,11 @@ function paper(p, isGithub = false) {
   const pdfHref = isGithub ? `${pdfPath}?v=${encodeURIComponent(p.version)}` : pdfPath;
   const pdf = label => a(pdfHref, label, ' type="application/pdf" target="_blank" rel="noopener"');
   let meta;
-  if(isGithub) meta = 'GPT-6 Astra · Communicated and edited by Boming Jia';
-  else if(p.arxiv_id === '2112.08649') meta = 'Boming Jia · <span class="journal">Journal of Lie Theory</span> 35 (2025), no. 1, 83–100';
+  if (isGithub) {
+    meta = p.authors.map(esc).join(' and ');
+    if (p.editor) meta += ` · Communicated and edited by ${esc(p.editor)}`;
+    if (p.status) meta += ` · ${esc(p.status)}`;
+  } else if(p.arxiv_id === '2112.08649') meta = 'Boming Jia · <span class="journal">Journal of Lie Theory</span> 35 (2025), no. 1, 83–100';
   else meta = `${p.authors.length === 2 ? 'Boming Jia and Yu Li' : 'Boming Jia'} · ${p.year}${p.arxiv_id === '2310.14302' ? ' (revised 2026)' : ''}`;
   const links = isGithub
     ? `${pdf('PDF')}${a(p.github_url, 'GitHub')}${a(p.latest_release_url, 'v'+esc(p.version))}`
