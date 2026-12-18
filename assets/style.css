@@ -36,6 +36,7 @@ h2 { margin: 0 0 17px; font-weight: normal; font-size: 29px; line-height: 1.35; 
 .featured-papers .section-heading { border-bottom-color: #4c7468; }
 .featured-papers .paper h3 { font-size: 24px; }
 .featured-papers .paper-links > a:first-child { font-weight: 600; }
+.featured-papers .paper-links > a:nth-child(3) { min-width: 5ch; }
 .papers { padding: 0; margin: 0; list-style: none; counter-reset: paper; }
 .paper { position: relative; padding-left: 31px; margin: 0 0 29px; counter-increment: paper; }
 .paper::before { content: counter(paper) '.'; position: absolute; left: 0; top: 3px; font-family: Georgia, serif; font-size: 18px; color: var(--muted); }
