@@ -19,7 +19,7 @@ function paper(p, isGithub = false) {
   const pdfFile = fs.readFileSync(path.join(root, pdfPath));
   if (pdfFile.subarray(0, 5).toString() !== '%PDF-') throw new Error(`Invalid PDF: ${pdfPath}`);
   const pdfHref = isGithub ? `${pdfPath}?v=${encodeURIComponent(p.version)}` : pdfPath;
-  const pdf = (label, href = pdfHref) => a(href, label, ' type="application/pdf" target="_blank" rel="noopener"');
+  const pdf = label => a(pdfHref, label, ' type="application/pdf" target="_blank" rel="noopener"');
   let meta;
   if (isGithub) {
     meta = p.authors.map(esc).join(' and ');
@@ -27,13 +27,8 @@ function paper(p, isGithub = false) {
     if (p.status) meta += ` · ${esc(p.status)}`;
   } else if(p.arxiv_id === '2112.08649') meta = 'Boming Jia · <span class="journal">Journal of Lie Theory</span> 35 (2025), no. 1, 83–100';
   else meta = `${p.authors.length === 2 ? 'Boming Jia and Yu Li' : 'Boming Jia'} · ${p.year}${p.arxiv_id === '2310.14302' ? ' (revised 2026)' : ''}`;
-  const previous = (p.previous_versions || []).map(v => {
-    const href = `papers/${path.basename(new URL(v.pdf_url).pathname)}?v=${encodeURIComponent(v.version)}`;
-    const label = 'v' + esc(v.version);
-    return `<small>${pdf(label + ' PDF', href)} · ${a(v.release_url, label + ' release')}</small>`;
-  }).join('');
   const links = isGithub
-    ? `${pdf('PDF')}${a(p.github_url, 'GitHub')}${a(p.latest_release_url, 'v'+esc(p.version))}${previous}`
+    ? `${pdf('PDF')}${a(p.github_url, 'GitHub')}${a(p.latest_release_url, 'v'+esc(p.version))}`
     : `${pdf('PDF')}${a(p.url, 'arXiv:'+p.arxiv_id)}`;
   return `<li class="paper">
   <h3>${pdf(rich(p.display_title || p.title))}</h3>
@@ -131,6 +126,13 @@ if(process.argv.includes('--standalone')) {
     .replace('<link rel="stylesheet" href="assets/style.css">', `<style>${fs.readFileSync(path.join(root,'assets/style.css'),'utf8')}</style>`)
     .replace('src="assets/boming-jia.jpg"', `src="data:image/jpeg;base64,${fs.readFileSync(path.join(root,'assets/boming-jia.jpg')).toString('base64')}"`);
   const embeddedPdfs = {};
+  // Keep archived PDFs in the offline copy without listing them on the homepage.
+  for (const paper of github) {
+    for (const version of paper.previous_versions || []) {
+      const pdfPath = 'papers/' + path.basename(new URL(version.pdf_url).pathname);
+      embeddedPdfs[pdfPath] = fs.readFileSync(path.join(root, pdfPath)).toString('base64');
+    }
+  }
   standalone = standalone.replace(/href="((?:assets|papers)\/[^"\s?]+\.pdf)(?:\?[^"\s]*)?"/g, (_, pdfPath) => {
     const file = fs.readFileSync(path.join(root, pdfPath));
     if (file.subarray(0, 5).toString() !== '%PDF-') throw new Error(`Invalid PDF: ${pdfPath}`);
