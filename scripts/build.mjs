@@ -7,7 +7,6 @@ const katex = require('katex');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arxiv = JSON.parse(fs.readFileSync(path.join(root, 'data/arxiv-papers.json'), 'utf8'));
 const github = JSON.parse(fs.readFileSync(path.join(root, 'data/github-papers.json'), 'utf8'));
-const talks = JSON.parse(fs.readFileSync(path.join(root, 'data/talks.json'), 'utf8'));
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function rich(s) {
   return s.split(/(\$[^$]+\$)/g).map(t => t.startsWith('$') && t.endsWith('$')
@@ -100,13 +99,13 @@ const html = `<!doctype html>
 <div class="page">
 <header class="site-header">
   <h1>Boming Jia <span class="chinese-name" lang="zh-Hans">贾博名</span></h1>
-  <nav aria-label="Main navigation"><a class="featured-nav" href="#github-papers">Papers</a><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="assets/Boming_Jia_CV.pdf">CV</a></nav>
+  <nav aria-label="Main navigation"><a class="featured-nav" href="#github-papers">Papers</a><a href="#research">Research</a><a href="assets/Boming_Jia_CV.pdf">CV</a></nav>
 </header>
 <main id="main">
 <div class="intro" id="about">
   <div class="intro-text">
     <p class="biography">I am a postdoctoral researcher at Tsinghua University. I received my Ph.D. in Mathematics from the University of Chicago in 2022, under the supervision of <a href="https://mathematics.uchicago.edu/people/profile/victor-ginzburg/">Victor Ginzburg</a>.</p>
-    <div class="contact-links"><a href="mailto:jiabm@tsinghua.edu.cn">jiabm@tsinghua.edu.cn</a><a href="assets/Boming_Jia_CV.pdf">Curriculum vitae</a><a href="https://github.com/tritonereid">GitHub</a></div>
+    <div class="contact-links"><a href="mailto:jiabm@tsinghua.edu.cn">jiabm@tsinghua.edu.cn</a><a href="https://github.com/tritonereid">GitHub</a></div>
   </div>
   <div class="portrait-frame"><img class="portrait" src="assets/boming-jia.jpg" width="164" height="164" alt="Portrait of Boming Jia"></div>
 </div>
@@ -121,29 +120,6 @@ ${arxivGroups.map(group).join('\n')}
 <section id="research" class="research" aria-labelledby="research-heading">
   <h2 id="research-heading">Research interests</h2>
   <p>My research interests lie in geometric representation theory, especially the interactions of representation theory with complex algebraic (symplectic) geometry. More specifically I study symplectic singularities, complex coadjoint orbits, quiver varieties, flag varieties, and (affine) Springer fibers.</p>
-</section>
-<section id="background" aria-labelledby="background-heading">
-  <div class="section-heading"><h2 id="background-heading">Academic background</h2></div>
-  <dl class="history">
-    <dt>2022–present</dt><dd>Postdoctoral Researcher, Tsinghua University<span>Yau Mathematical Sciences Center · Shuimu Scholar</span></dd>
-    <dt>2016–2022</dt><dd>Ph.D. in Mathematics, University of Chicago<span>Advisor: Victor Ginzburg</span></dd>
-    <dt>2012–2016</dt><dd>B.S. in Mathematics, The Ohio State University</dd>
-  </dl>
-</section>
-<section id="teaching" aria-labelledby="teaching-heading">
-  <div class="section-heading"><h2 id="teaching-heading">Teaching &amp; mentoring</h2></div>
-  <dl class="history">
-    <dt>2023–2026</dt><dd>Teaching Assistant, Algebra courses<span>Qiuzhen College, Tsinghua University</span></dd>
-    <dt>2022–2023</dt><dd>Yiyou Scholar, Undergraduate mentoring<span>Qiuzhen College, Tsinghua University</span></dd>
-    <dt>2018–2022</dt><dd>Instructor, Calculus II, Calculus III, and Linear Algebra<span>University of Chicago</span></dd>
-    <dt>2017</dt><dd>Undergraduate research mentor<span>University of Chicago REU</span></dd>
-  </dl>
-</section>
-<section id="talks" aria-labelledby="talks-heading">
-  <div class="section-heading"><h2 id="talks-heading">Selected talks</h2></div>
-  <ul class="talks">
-    ${talks.map(t => `<li><span class="date">${esc(t.date)}</span>${rich(t.title)}<span class="venue">${esc(t.venue)}</span></li>`).join('\n')}
-  </ul>
 </section>
 </main>
 <footer>Good Luck！</footer>
