@@ -80,27 +80,44 @@ function group(g) {
 ${g.intro ? `  <p class="section-note">${g.intro}</p>\n` : ''}  <ol class="papers" id="${g.list}">${g.rows.map(p => paper(p, !isArxiv)).join('\n')}</ol>
 </section>`;
 }
-const html = `<!doctype html>
+const name = 'Boming Jia <span class="chinese-name" lang="zh-Hans">贾博名</span>';
+function page({title, description, teaching = false, content, script = ''}) {
+  const base = teaching ? '../' : '';
+  return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boming Jia | Mathematics</title>
-<meta name="description" content="Boming Jia, postdoctoral researcher at YMSC, Tsinghua University. Geometric representation theory, symplectic singularities, nilpotent orbits, and quiver varieties.">
+<title>Boming Jia | ${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/katex.min.css">
-<link rel="stylesheet" href="assets/style.css">
-<script defer src="assets/eggs.js"></script>
-</head>
+<link rel="stylesheet" href="${base}assets/katex.min.css">
+<link rel="stylesheet" href="${base}assets/style.css">
+${teaching ? '' : '<script defer src="assets/eggs.js"></script>\n'}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="page">
+<div class="page${teaching ? ' teaching-page' : ''}">
 <header class="site-header">
-  <h1>Boming Jia <span class="chinese-name" lang="zh-Hans">贾博名</span></h1>
-  <nav aria-label="Main navigation"><a class="featured-nav" href="#github-papers">Papers</a><a href="#research">Research</a><a href="assets/Boming_Jia_CV.pdf">CV</a></nav>
+  <h1>${teaching ? a(base, name, ' rel="home"') : name}</h1>
+  <nav aria-label="Main navigation">
+    <a${teaching ? '' : ' class="featured-nav"'} href="${base}#github-papers">Papers</a>
+    ${teaching ? '<span class="featured-nav" aria-current="page">Teaching</span>' : '<a href="teaching/">Teaching</a>'}
+    <a href="${base}assets/Boming_Jia_CV.pdf">CV</a>
+  </nav>
 </header>
 <main id="main">
-<div class="intro" id="about">
+${content}
+</main>
+<footer>Good Luck！</footer>
+</div>
+${script ? script + '\n' : ''}</body>
+</html>`;
+}
+
+const html = page({
+  title: 'Mathematics',
+  description: 'Boming Jia, postdoctoral researcher at YMSC, Tsinghua University. Geometric representation theory, symplectic singularities, nilpotent orbits, and quiver varieties.',
+  content: `<div class="intro" id="about">
   <div class="intro-text">
     <p class="biography">I am a postdoctoral researcher at Tsinghua University. I received my Ph.D. in Mathematics from the University of Chicago in 2022, under the supervision of <a href="https://mathematics.uchicago.edu/people/profile/victor-ginzburg/">Victor Ginzburg</a>.</p>
     <div class="contact-links"><a href="mailto:jiabm@tsinghua.edu.cn">jiabm@tsinghua.edu.cn</a><a href="https://github.com/tritonereid">GitHub</a></div>
@@ -117,11 +134,8 @@ ${githubGroups.map(group).join('\n')}
 <section id="papers" aria-labelledby="papers-heading">
   <h2 id="papers-heading">Papers on arXiv</h2>
 ${arxivGroups.map(group).join('\n')}
-</section>
-</main>
-<footer>Good Luck！</footer>
-</div>
-<script>
+</section>`,
+  script: `<script>
 document.querySelectorAll('.expand-all').forEach(button => {
   button.hidden = false;
   const entries = [...document.getElementById(button.getAttribute('aria-controls')).querySelectorAll('details')];
@@ -129,11 +143,20 @@ document.querySelectorAll('.expand-all').forEach(button => {
   button.addEventListener('click', () => { const open = !entries.every(d => d.open); entries.forEach(d => {d.open = open;}); sync(); });
   entries.forEach(d => d.addEventListener('toggle', sync));
 });
-</script>
-</body>
-</html>`;
+</script>`
+});
 fs.writeFileSync(path.join(root, 'index.html'), html);
 console.log(`Built index.html: ${arxiv.length} arXiv papers + ${github.length} GitHub papers.`);
+
+const teaching = page({
+  title: 'Teaching',
+  description: 'Teaching and lecture notes by Boming Jia.',
+  teaching: true,
+  content: ''
+});
+fs.mkdirSync(path.join(root, 'teaching'), {recursive:true});
+fs.writeFileSync(path.join(root, 'teaching/index.html'), teaching);
+console.log('Built teaching/index.html.');
 
 if(process.argv.includes('--standalone')) {
   let css = fs.readFileSync(path.join(root,'assets/katex.min.css'),'utf8');
@@ -143,6 +166,7 @@ if(process.argv.includes('--standalone')) {
   });
   css = css.replace(/,url\(data:font\/(?:woff|ttf);base64,[^)]+\) format\("(?:woff|truetype)"\)/g, '');
   let standalone = html.replace('<script defer src="assets/eggs.js"></script>', '')
+    .replace('href="teaching/"', 'href="https://tritonereid.github.io/teaching/"')
     .replace('<link rel="stylesheet" href="assets/katex.min.css">', `<style>${css}</style>`)
     .replace('<link rel="stylesheet" href="assets/style.css">', `<style>${fs.readFileSync(path.join(root,'assets/style.css'),'utf8')}</style>`)
     .replace('src="assets/boming-jia.jpg"', `src="data:image/jpeg;base64,${fs.readFileSync(path.join(root,'assets/boming-jia.jpg')).toString('base64')}"`);
