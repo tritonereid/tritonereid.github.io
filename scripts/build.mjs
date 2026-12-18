@@ -134,6 +134,11 @@ if(process.argv.includes('--standalone')) {
   const embeddedPdfs = {};
   // Keep archived PDFs in the offline copy without listing them on the homepage.
   for (const paper of github) {
+    for (const egg of paper.golden_eggs || []) {
+      for (const pdfPath of egg.previous_paths || []) {
+        embeddedPdfs[pdfPath] = fs.readFileSync(path.join(root, pdfPath)).toString('base64');
+      }
+    }
     for (const version of paper.previous_versions || []) {
       const pdfPath = 'papers/' + path.basename(new URL(version.pdf_url).pathname);
       embeddedPdfs[pdfPath] = fs.readFileSync(path.join(root, pdfPath)).toString('base64');

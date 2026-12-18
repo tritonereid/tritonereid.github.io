@@ -3,7 +3,7 @@
   "scope": "GitHub Pages PDF inventory and standalone HTML.",
   "all_pdfs_same_site": true,
   "standalone_offline_verified": true,
-  "pdf_count": 17,
+  "pdf_count": 18,
   "pdfs": [
     {
       "path": "assets/Boming_Jia_CV.pdf",
@@ -51,6 +51,18 @@
       "source_url": "https://raw.githubusercontent.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/main/golden-egg/Gordons_quotient_v2.pdf",
       "verified_on": "2026-12-18",
       "embedded_offline_sha256_matches": true
+    },
+    {
+      "path": "papers/2-v2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 356962,
+      "sha256": "8c1a65315fc0123f53514b2541418bb17aa3454040bf9d396fd5cf87e69c0505",
+      "pages": 3,
+      "pdf_title": "Normality of the commuting scheme",
+      "source_url": "https://raw.githubusercontent.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/main/golden-egg/Normality_of_the_commuting_scheme_v2.pdf",
+      "verified_on": "2026-12-18",
+      "embedded_offline_sha256_matches": true,
+      "version": "v2"
     },
     {
       "path": "papers/2.pdf",

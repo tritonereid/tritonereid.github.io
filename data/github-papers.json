@@ -34,9 +34,12 @@
         "sha": "77f40b1738d3d9b027235a5a67d475485190af13"
       },
       {
-        "path": "papers/2.pdf",
-        "file": "Normality_of_the_commuting_scheme.pdf",
-        "sha": "72a38aed01f414eac9d39e9d0c3f5021b10a5759"
+        "path": "papers/2-v2.pdf",
+        "file": "Normality_of_the_commuting_scheme_v2.pdf",
+        "sha": "98811b599ad8b54ec76af3a47bacf04c69d6d98c",
+        "previous_paths": [
+          "papers/2.pdf"
+        ]
       }
     ]
   },
