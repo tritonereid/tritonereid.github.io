@@ -30,9 +30,13 @@ function paper(p, isGithub = false) {
   const links = isGithub
     ? `${pdf('PDF')}${a(p.github_url, 'GitHub')}${a(p.latest_release_url, 'v'+esc(p.version))}`
     : `${pdf('PDF')}${a(p.url, 'arXiv:'+p.arxiv_id)}`;
+  const eggs = p.golden_eggs?.map((egg, i) =>
+    a(egg.path, '', ` class="egg" aria-label="PDF ${i + 1}" type="application/pdf" target="_blank" rel="noopener" data-file="${esc(egg.file)}" data-sha="${esc(egg.sha)}"`)
+  ).join('');
+  const extras = eggs ? `<span class="eggs" data-repo="${esc(new URL(p.github_url).pathname)}">${eggs}</span>` : '';
   return `<li class="paper">
   <h3>${pdf(rich(p.display_title || p.title))}</h3>
-  <p class="meta">${meta}</p>
+  <p class="meta">${meta}${extras}</p>
   <div class="paper-links">${links}<details><summary>Abstract</summary>
   <div class="abstract">${(p.display_abstract || p.abstract).split(/\n\n+/).map(rich).join('<br><br>')}</div></details></div>
 </li>`;
@@ -47,6 +51,7 @@ const html = `<!doctype html>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/eggs.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -122,7 +127,8 @@ if(process.argv.includes('--standalone')) {
     const mime = p.endsWith('.woff2') ? 'font/woff2' : p.endsWith('.woff') ? 'font/woff' : 'font/ttf';
     return `url(data:${mime};base64,${fs.readFileSync(path.join(root,'assets',p)).toString('base64')})`;
   });
-  let standalone = html.replace('<link rel="stylesheet" href="assets/katex.min.css">', `<style>${css}</style>`)
+  let standalone = html.replace('<script defer src="assets/eggs.js"></script>', '')
+    .replace('<link rel="stylesheet" href="assets/katex.min.css">', `<style>${css}</style>`)
     .replace('<link rel="stylesheet" href="assets/style.css">', `<style>${fs.readFileSync(path.join(root,'assets/style.css'),'utf8')}</style>`)
     .replace('src="assets/boming-jia.jpg"', `src="data:image/jpeg;base64,${fs.readFileSync(path.join(root,'assets/boming-jia.jpg')).toString('base64')}"`);
   const embeddedPdfs = {};

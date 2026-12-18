@@ -26,6 +26,18 @@
         "pdf_url": "https://github.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/releases/download/v98/fiberv98.pdf",
         "release_url": "https://github.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/releases/tag/v98"
       }
+    ],
+    "golden_eggs": [
+      {
+        "path": "papers/1.pdf",
+        "file": "Gordons_quotient_v2.pdf",
+        "sha": "77f40b1738d3d9b027235a5a67d475485190af13"
+      },
+      {
+        "path": "papers/2.pdf",
+        "file": "Normality_of_the_commuting_scheme.pdf",
+        "sha": "72a38aed01f414eac9d39e9d0c3f5021b10a5759"
+      }
     ]
   },
   {

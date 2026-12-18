@@ -3,7 +3,7 @@
   "scope": "GitHub Pages PDF inventory and standalone HTML.",
   "all_pdfs_same_site": true,
   "standalone_offline_verified": true,
-  "pdf_count": 15,
+  "pdf_count": 17,
   "pdfs": [
     {
       "path": "assets/Boming_Jia_CV.pdf",
@@ -39,6 +39,28 @@
       "source_url": "https://github.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/releases/download/v98/fiberv98.pdf",
       "version": "v98",
       "verified_on": "2026-12-17",
+      "embedded_offline_sha256_matches": true
+    },
+    {
+      "path": "papers/1.pdf",
+      "content_type": "application/pdf",
+      "bytes": 219064,
+      "sha256": "6c8f12ec2e3cb7d9f7319029d8194215816ce083228b069c479b7218f5f696e3",
+      "pages": 2,
+      "pdf_title": "The zero fiber and Gordon's quotient (v2)",
+      "source_url": "https://raw.githubusercontent.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/main/golden-egg/Gordons_quotient_v2.pdf",
+      "verified_on": "2026-12-18",
+      "embedded_offline_sha256_matches": true
+    },
+    {
+      "path": "papers/2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 419919,
+      "sha256": "d7bc09c766ad13025ec49679cfbd85c861abb268d91321dd99d221aa06f5eb5d",
+      "pages": 4,
+      "pdf_title": "Normality of the commuting scheme",
+      "source_url": "https://raw.githubusercontent.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/main/golden-egg/Normality_of_the_commuting_scheme.pdf",
+      "verified_on": "2026-12-18",
       "embedded_offline_sha256_matches": true
     },
     {
