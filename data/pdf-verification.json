@@ -1,9 +1,9 @@
 {
-  "verified_on": "2026-12-17",
+  "verified_on": "2026-12-18",
   "scope": "GitHub Pages PDF inventory and standalone HTML.",
   "all_pdfs_same_site": true,
   "standalone_offline_verified": true,
-  "pdf_count": 14,
+  "pdf_count": 15,
   "pdfs": [
     {
       "path": "assets/Boming_Jia_CV.pdf",
@@ -15,6 +15,18 @@
       "pdf_title": "Boming Jia – Curriculum Vitae",
       "source_url": "User-provided CV",
       "version": "October 2026",
+      "embedded_offline_sha256_matches": true
+    },
+    {
+      "path": "papers/fiberv101.pdf",
+      "content_type": "application/pdf",
+      "bytes": 914964,
+      "sha256": "fba30e725857dcd89fdede2499a99f3a94b8e27b0956766f334d979b58d04b00",
+      "pages": 80,
+      "pdf_title": "The isospectral commuting variety, affine Springer fibers, and centers of small quantum groups",
+      "source_url": "https://github.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/releases/download/v101/fiberv101.pdf",
+      "version": "v101",
+      "verified_on": "2026-12-18",
       "embedded_offline_sha256_matches": true
     },
     {
