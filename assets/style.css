@@ -34,8 +34,8 @@ h2 { margin: 0 0 17px; font-weight: normal; font-size: 29px; line-height: 1.35; 
 .papers { padding: 0; margin: 0; list-style: none; counter-reset: paper; }
 .paper { position: relative; padding-left: 31px; margin: 0 0 29px; counter-increment: paper; }
 .paper::before { content: counter(paper) '.'; position: absolute; left: 0; top: 3px; font-family: Georgia, serif; font-size: 18px; color: var(--muted); }
-.paper h3 { font-size: 22px; font-weight: normal; line-height: 1.5; margin: 0 0 7px; }
-.paper h3 a { color: var(--paper-title); }
+.paper :is(h3, h4) { font-size: 22px; font-weight: normal; line-height: 1.5; margin: 0 0 7px; }
+.paper :is(h3, h4) a { color: var(--paper-title); }
 .meta { margin: 0 0 6px; color: var(--muted); }
 .journal { font-style: italic; }
 .paper-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 20px; font-size: 17px; }
@@ -94,7 +94,7 @@ footer { margin-top: 48px; padding-top: 19px; border-top: 1px solid var(--line);
   body { font-size: 19px; }
   section { margin-top: 32px; }
   h2 { font-size: 26px; }
-  .paper h3 { font-size: 21px; }
+  .paper :is(h3, h4) { font-size: 21px; }
   .paper { padding-left: 28px; margin-bottom: 29px; }
   .history { grid-template-columns: 110px 1fr; gap: 19px 14px; }
   .talks .date { float: none; display: block; margin: 0 0 2px; }
@@ -115,7 +115,7 @@ footer { margin-top: 48px; padding-top: 19px; border-top: 1px solid var(--line);
 }
 /* Navigation and lists of papers */
 .paper-index {
-  display: flex; gap: 9px 39px; align-items: baseline;
+  display: flex; gap: 9px 24px; align-items: baseline; justify-content: space-between;
   border-block: 1px solid var(--line); margin-top: 34px; padding: 14px 0;
   scroll-margin-top: 18px; font-size: 17px;
 }
@@ -123,14 +123,15 @@ footer { margin-top: 48px; padding-top: 19px; border-top: 1px solid var(--line);
 .paper-index a { text-decoration-thickness: 1px; }
 .to-drafts, #drafts { --accent: #e1bc83; }
 .to-edited, #edited { --accent: #8acbbb; }
-.to-papers, #papers { --accent: #a2c2ef; }
-.paper-index a, .work-group h2, .work-group .expand-all { color: var(--accent); }
+.to-without-ai, #without-ai { --accent: #a2c2ef; }
+.to-ai-generated, #ai-generated { --accent: #d0b8ed; }
+.paper-index a, .work-group .section-heading :is(h2,h3), .work-group .expand-all { color: var(--accent); }
 .work-group { margin-top: 51px; }
 .work-group:first-of-type { margin-top: 34px; }
-.work-group h2 { font-size: 30px; margin: 0; line-height: 1.22; text-wrap: balance; }
+.work-group .section-heading :is(h2,h3) { font-weight: normal; font-size: 30px; margin: 0; line-height: 1.22; text-wrap: balance; }
 .work-group .section-heading { border-color: var(--line); padding-bottom: 13px; margin-bottom: 19px; }
 .work-group .section-note { margin-top: -6px; font-size: 16px; }
-.work-group h3 { font-size: 23px; line-height: 1.39; margin-bottom: 5px; }
+.work-group .paper :is(h3, h4) { font-size: 23px; line-height: 1.39; margin-bottom: 5px; }
 .work-group .paper { margin-bottom: 26px; }
 .work-group .paper:last-child { margin-bottom: 0; }
 .work-group .paper-links { font-size: 16px; gap: 2px 20px; }
@@ -143,7 +144,7 @@ footer { margin-top: 48px; padding-top: 19px; border-top: 1px solid var(--line);
 #papers .paper-links > a:nth-child(2) { min-width: 9.2em; }
 @media (max-width: 780px) {
  .work-group .section-heading { display: flex; flex-wrap: wrap; gap: 5px 18px; padding-bottom: 10px; }
- .work-group h2 { font-size: 27px; }
+ .work-group .section-heading :is(h2,h3) { font-size: 27px; }
  .work-group .section-heading .expand-all { margin-bottom: 0; }
  .paper-index { font-size: 16px; column-gap: 25px; }
 }
@@ -153,9 +154,9 @@ footer { margin-top: 48px; padding-top: 19px; border-top: 1px solid var(--line);
  .work-group { margin-top: 40px; }
  .work-group:first-of-type { margin-top: 27px; }
  .work-group .section-heading, #papers.work-group .section-heading { display:block; }
- .work-group .section-heading h2 { line-height: 1.26; margin-bottom: 5px; }
+ .work-group .section-heading :is(h2,h3) { line-height: 1.26; margin-bottom: 5px; }
  .work-group .section-heading .expand-all { font-size: 15px; margin: 0; }
- .work-group h3 { font-size: 21px; }
+ .work-group .paper :is(h3, h4) { font-size: 21px; }
  .work-group .paper { padding-left: 24px; margin-bottom: 25px; }
  .work-group .meta, .work-group .section-note { font-size: 15px; }
  .work-group .paper-links { gap: 1px 15px; }
@@ -172,7 +173,7 @@ footer { margin-top: 48px; padding-top: 19px; border-top: 1px solid var(--line);
 }
 @media print {
  .paper-index { display: none; }
- .work-group h2 { color: var(--ink); }
+ .work-group .section-heading :is(h2,h3) { color: var(--ink); }
 }
 /* Compact portrait on small screens. */
 @media (max-width: 650px) {
@@ -187,11 +188,35 @@ footer { margin-top: 48px; padding-top: 19px; border-top: 1px solid var(--line);
   .paper-index a { min-height: 38px; }
 }
 @media (min-width: 651px) {
-  .work-group h3 { text-wrap: balance; }
-  .work-group .paper h3 a { text-wrap: balance; }
+  .work-group .paper :is(h3, h4) { text-wrap: balance; }
+  .work-group .paper :is(h3, h4) a { text-wrap: balance; }
 }
 @media (max-width: 365px) {
  .site-header nav { column-gap: 16px; font-size: 15px; }
 }
 /* Keep short inline expressions together in the principal symbols abstract. */
 #edited .paper:has(a[href$="/principal-symbols-horospherical-spaces"]) .abstract .katex { white-space: nowrap; display: inline-block; }
+
+#papers { margin-top: 55px; }
+#papers-heading { font-size: 32px; letter-spacing: -.35px; margin: 0; }
+#papers .work-group { margin-top: 40px; }
+#papers .work-group:first-of-type { margin-top: 21px; }
+#papers .section-heading h3 { font-size: 26px; }
+#papers .section-note { max-width: 49em; text-wrap: pretty; }
+#papers .section-note a { color: var(--accent); text-decoration: underline; text-decoration-color: #82748e; }
+#papers .section-note a:hover { text-decoration-color: currentColor; }
+#papers .acknowledgments { white-space: nowrap; }
+@media (min-width: 651px) and (max-width: 800px) {
+  .paper-index { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 36px; }
+  .paper-index a { display: flex; justify-content: space-between; align-items: baseline; }
+}
+@media (max-width: 650px) {
+  #papers { margin-top: 39px; }
+  #papers-heading { font-size: 28px; }
+  #papers .section-heading h3 { font-size: 23px; }
+  #papers .work-group:first-of-type { margin-top: 18px; }
+  #papers .paper-links { gap: 1px 13px; }
+}
+@media print {
+  #papers .section-heading h3, #papers .section-note a { color: var(--ink); }
+}
