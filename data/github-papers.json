@@ -66,6 +66,30 @@
     "raw_pdf_url": "https://raw.githubusercontent.com/tritonereid/type-a-isospectral-commuting-variety/main/Type_A_Isospectral_Commuting_Variety.pdf"
   },
   {
+    "title": "Principal Symbols on Horospherical Spaces",
+    "authors": [
+      "GPT-6.3 Astra"
+    ],
+    "editor": "Boming Jia",
+    "attribution": "GPT-6.3 Astra, communicated and edited by Boming Jia",
+    "abstract": "We prove that the principal symbol map $\\operatorname{gr}_{\\mathrm{ord}}D(X)\\to\\mathbb C[T^*X]$ is surjective for every quasi-affine horospherical space $X=G/H$ of a connected complex semisimple group $G$. It is therefore an isomorphism of graded Poisson algebras.\n\nMore generally, for a smooth quasi-affine variety $X$, the map is surjective if $\\mathbb C[T^*X]$ is finitely generated and the singular locus of the affinization of $T^*X$ has codimension at least four. In the horospherical case, we establish this sharp codimension bound and deduce that the affinization has terminal symplectic singularities.\n\nFinally, let $G$ be simple and $P$ a maximal parabolic subgroup with abelian nilradical and Levi factor $L$. Assume that $G/P$ is not a projective space. For a highest root vector $e$ in the nilradical, we construct a Poisson isomorphism from $T^*(L\\cdot e)$ onto an open subset of the minimal nilpotent orbit with complement of codimension at least two. We recover the surjectivity of Goncharov's homomorphism $U(\\mathfrak g)\\to D(L\\cdot e)$. For a nonzero operator of order $m$ and Euler weight $k$, we prove that the least PBW degree of a preimage is $m+k$.",
+    "abstract_tex_source": "We prove that the principal symbol map $\\operatorname{gr}_{\\mathrm{ord}}D(X)\\to\\mathbb C[T^*X]$ is surjective for every quasi-affine horospherical space $X=G/H$ of a connected complex semisimple group $G$. It is therefore an isomorphism of graded Poisson algebras.\n\nMore generally, for a smooth quasi-affine variety $X$, the map is surjective if $\\mathbb C[T^*X]$ is finitely generated and the singular locus of the affinization of $T^*X$ has codimension at least four. In the horospherical case, we establish this sharp codimension bound and deduce that the affinization has terminal symplectic singularities.\n\nFinally, let $G$ be simple and $P$ a maximal parabolic subgroup with abelian nilradical and Levi factor $L$. Assume that $G/P$ is not a projective space. For a highest root vector $e$ in the nilradical, we construct a Poisson isomorphism from $T^*(L\\cdot e)$ onto an open subset of the minimal nilpotent orbit with complement of codimension at least two. We recover the surjectivity of Goncharov's homomorphism $U(\\mathfrak g)\\to D(L\\cdot e)$. For a nonzero operator of order $m$ and Euler weight $k$, we prove that the least PBW degree of a preimage is $m+k$.",
+    "github_url": "https://github.com/tritonereid/principal-symbols-horospherical-spaces",
+    "source_url": "https://github.com/tritonereid/principal-symbols-horospherical-spaces/blob/main/source/principal-symbols-horospherical-spaces-v1.0.0.tex",
+    "pdf_url": "https://github.com/tritonereid/principal-symbols-horospherical-spaces/releases/download/v1.0.0/principal-symbols-horospherical-spaces-v1.0.0.pdf",
+    "latest_pdf_url": "https://github.com/tritonereid/principal-symbols-horospherical-spaces/releases/latest/download/principal-symbols-horospherical-spaces-v1.0.0.pdf",
+    "latest_release_url": "https://github.com/tritonereid/principal-symbols-horospherical-spaces/releases/tag/v1.0.0",
+    "version_pdf_url": "https://github.com/tritonereid/principal-symbols-horospherical-spaces/releases/download/v1.0.0/principal-symbols-horospherical-spaces-v1.0.0.pdf",
+    "raw_pdf_url": "https://raw.githubusercontent.com/tritonereid/principal-symbols-horospherical-spaces/main/principal-symbols-horospherical-spaces-v1.0.0.pdf",
+    "version": "1.0.0",
+    "date": "2026-12-18",
+    "year": 2026,
+    "sha256": "115bcdc77d134ed9630ac587abaf54399588e34b70ab9e7da00f71641e96c0a0",
+    "verified_on": "2026-12-18",
+    "remarkPage": 2,
+    "release_matches_main_pdf": true
+  },
+  {
     "title": "A Restriction Theorem for Springer Fibers",
     "authors": [
       "GPT-6 Astra"
@@ -86,7 +110,8 @@
     "year": 2026,
     "release_matches_main_pdf": true,
     "sha256": "9d8cff2d1c19eb70ab6f0c16af2302c0a7ab8db3b70f3180a5cdf6f7de02786e",
-    "verified_on": "2026-10-28"
+    "verified_on": "2026-10-28",
+    "remarkPage": 2
   },
   {
     "title": "On the Minimal Orbital Scheme $\\overline{\\mathcal O}_{\\min}\\cap\\mathfrak n^{+}$",
@@ -111,7 +136,8 @@
     "local_release_pdf": "/workspace/paper-research/On_the_Minimal_Orbital_Scheme-release.pdf",
     "release_matches_main_pdf": true,
     "sha256": "7afbb9840b92dfef8e834a9fc0c38a12d9faaec4bc0bc6b4630ff5deda69081f",
-    "verified_on": "2026-10-25"
+    "verified_on": "2026-10-25",
+    "remarkPage": 1
   },
   {
     "title": "The Minimal Leaf of $T^*(G/U)^{\\mathrm{aff}}$",
@@ -136,6 +162,7 @@
     "local_release_pdf": "/workspace/paper-research/The_Minimal_Leaf-release.pdf",
     "release_matches_main_pdf": true,
     "sha256": "cc3e73369db54e1eb41b378b0a231f849fdab6b453f4f970ad635c4f34706aab",
-    "verified_on": "2026-10-25"
+    "verified_on": "2026-10-25",
+    "remarkPage": 1
   }
 ]

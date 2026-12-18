@@ -3,7 +3,7 @@
   "scope": "GitHub Pages PDF inventory and standalone HTML.",
   "all_pdfs_same_site": true,
   "standalone_offline_verified": true,
-  "pdf_count": 18,
+  "pdf_count": 19,
   "pdfs": [
     {
       "path": "assets/Boming_Jia_CV.pdf",
@@ -85,6 +85,18 @@
       "source_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/download/v1.0.1/Type_A_Isospectral_Commuting_Variety.pdf",
       "version": "v1.0.1",
       "verified_on": "2026-12-17",
+      "embedded_offline_sha256_matches": true
+    },
+    {
+      "path": "papers/principal-symbols-horospherical-spaces-v1.0.0.pdf",
+      "content_type": "application/pdf",
+      "bytes": 337710,
+      "sha256": "115bcdc77d134ed9630ac587abaf54399588e34b70ab9e7da00f71641e96c0a0",
+      "pages": 9,
+      "pdf_title": "Principal Symbols on Horospherical Spaces",
+      "source_url": "https://github.com/tritonereid/principal-symbols-horospherical-spaces/releases/download/v1.0.0/principal-symbols-horospherical-spaces-v1.0.0.pdf",
+      "version": "v1.0.0",
+      "verified_on": "2026-12-18",
       "embedded_offline_sha256_matches": true
     },
     {
