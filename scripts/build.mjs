@@ -98,6 +98,7 @@ function page({title, description, teaching = false, content, script = ''}) {
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="${base}assets/katex.min.css">
 <link rel="stylesheet" href="${base}assets/style.css">
+<script defer src="${base}assets/visits.js"></script>
 ${teaching ? '' : '<script defer src="assets/eggs.js"></script>\n'}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -113,7 +114,7 @@ ${teaching ? '' : '<script defer src="assets/eggs.js"></script>\n'}</head>
 <main id="main">
 ${content}
 </main>
-<footer>Good Luck！</footer>
+<footer><span>Good Luck！</span><span id="visit-count" hidden></span></footer>
 </div>
 ${script ? script + '\n' : ''}</body>
 </html>`;
@@ -171,6 +172,7 @@ if(process.argv.includes('--standalone')) {
   });
   css = css.replace(/,url\(data:font\/(?:woff|ttf);base64,[^)]+\) format\("(?:woff|truetype)"\)/g, '');
   let standalone = html.replace('<script defer src="assets/eggs.js"></script>', '')
+    .replace('<script defer src="assets/visits.js"></script>', '')
     .replace('href="teaching/"', 'href="https://tritonereid.github.io/teaching/"')
     .replace('<link rel="stylesheet" href="assets/katex.min.css">', `<style>${css}</style>`)
     .replace('<link rel="stylesheet" href="assets/style.css">', `<style>${fs.readFileSync(path.join(root,'assets/style.css'),'utf8')}</style>`)
