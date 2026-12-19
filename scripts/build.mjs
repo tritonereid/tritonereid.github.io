@@ -54,7 +54,7 @@ function paper(p, isGithub = false) {
 }
 const policy = 'https://info.arxiv.org/help/moderation/index.html#policy-for-authors-use-of-generative-ai-language-tools';
 const githubGroups = [
-  {id:'drafts', list:'github-list', name:'Research drafts by Astra',
+  {id:'drafts', list:'github-list', name:'Research drafts by Astra<span aria-hidden="true">&nbsp;🪿</span>',
    rows:github.filter(p => !p.editor), intro:'These drafts await independent review.'},
   {id:'edited', list:'edited-list', name:'Papers by Astra on GitHub',
    rows:github.filter(p => p.editor), intro:'Astra is the ONLY author of these papers. Each includes a Human Editor’s Remark.'},
