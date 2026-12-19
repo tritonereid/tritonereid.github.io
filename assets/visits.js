@@ -22,14 +22,13 @@
 
   function formatViews(count) {
     if (count < 1000) return String(count);
-    // Round before choosing the suffix so 995,000 becomes 1m.
-    let value = Number(count.toPrecision(2));
-    let unit = 0;
-    while (value >= 1000) {
-      value /= 1000;
-      unit++;
-    }
-    return value + suffixes[unit];
+    // Keep every whole digit (839k) and use tenths only below 10 units (1.3k).
+    const unit = Math.floor((String(count).length - 1) / 3);
+    const scale = 1000 ** unit;
+    const value = count < 10 * scale
+      ? Math.round(count / (scale / 10)) / 10
+      : Math.round(count / scale);
+    return value === 1000 ? '1' + suffixes[unit + 1] : value + suffixes[unit];
   }
 
   function display(totals, stale) {

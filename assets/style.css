@@ -101,12 +101,12 @@ footer > :first-child { white-space: nowrap; }
   .paper { padding-left: 28px; margin-bottom: 29px; }
   .paper-text { padding-left: 13px; font-size: 19px; }
 }
-@media (max-width: 390px) {
-  #visit-count { font-size: clamp(.6875rem, 3.05vw, .75rem); word-spacing: -.12em; }
+@media (max-width: 410px) {
+  #visit-count { font-size: clamp(.6875rem, 3vw, .75rem); word-spacing: -.12em; letter-spacing: -.016em; }
 }
-@media (max-width: 359px) {
+@media (max-width: 369px) {
   footer { font-size: 13px; gap: 4px; }
-  #visit-count { font-size: .625rem; word-spacing: -.18em; }
+  #visit-count { font-size: .625rem; word-spacing: -.18em; letter-spacing: -.025em; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {

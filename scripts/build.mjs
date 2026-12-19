@@ -99,7 +99,7 @@ function page({title, description, teaching = false, content, script = ''}) {
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="${base}assets/katex.min.css">
 <link rel="stylesheet" href="${base}assets/style.css">
-<script defer src="${base}assets/visits.js?v=3"></script>
+<script defer src="${base}assets/visits.js?v=4"></script>
 ${teaching ? '' : '<script defer src="assets/eggs.js"></script>\n'}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -109,7 +109,7 @@ ${teaching ? '' : '<script defer src="assets/eggs.js"></script>\n'}</head>
   <nav aria-label="Main navigation">
     <a${teaching ? '' : ' class="featured-nav"'} href="${base}#github-papers">Papers</a>
     ${teaching ? '<span class="featured-nav" aria-current="page">Teaching</span>' : '<a href="teaching/">Teaching</a>'}
-    <a href="${base}assets/Boming_Jia_CV.pdf">CV</a>
+    <a href="${base}assets/Boming_Jia_CV.pdf?v=2">CV</a>
   </nav>
 </header>
 <main id="main">
@@ -173,7 +173,7 @@ if(process.argv.includes('--standalone')) {
   });
   css = css.replace(/,url\(data:font\/(?:woff|ttf);base64,[^)]+\) format\("(?:woff|truetype)"\)/g, '');
   let standalone = html.replace('<script defer src="assets/eggs.js"></script>', '')
-    .replace('<script defer src="assets/visits.js?v=3"></script>', '')
+    .replace('<script defer src="assets/visits.js?v=4"></script>', '')
     .replace(viewCounter, '')
     .replace('href="teaching/"', 'href="https://tritonereid.github.io/teaching/"')
     .replace('<link rel="stylesheet" href="assets/katex.min.css">', `<style>${css}</style>`)
