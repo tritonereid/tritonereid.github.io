@@ -13,6 +13,12 @@ function rich(s) {
     ? katex.renderToString(t.slice(1,-1), {throwOnError: true, output:'htmlAndMathml', strict:'error'}) : esc(t)).join('');
 }
 const a = (url, label, attr='') => `<a href="${esc(url)}"${attr}>${label}</a>`;
+function disclosure(kind, label, text) {
+  if (!text) return '';
+  const body = text.split(/\n\n+/).map(rich).join('<br><br>');
+  return `<details class="${kind}-toggle"><summary>${label}</summary>
+  <div class="paper-text ${kind}">${body}</div></details>`;
+}
 function paper(p, isGithub = false) {
   const pdfPath = isGithub ? `papers/${path.basename(new URL(p.latest_pdf_url).pathname)}` : `papers/arxiv-${p.arxiv_id}.pdf`;
   const pdfFile = fs.readFileSync(path.join(root, pdfPath));
@@ -29,12 +35,12 @@ function paper(p, isGithub = false) {
   const links = isGithub
     ? `${pdf('PDF')}${a(p.github_url, 'GitHub')}${a(p.latest_release_url, 'v'+esc(p.version))}`
     : `${pdf('PDF')}${a(p.url, 'arXiv:'+p.arxiv_id)}`;
-  const remark = p.remarkPage
-    ? a(pdfHref + '#page=' + p.remarkPage, 'Editor’s remark', ' class="remark" type="application/pdf" target="_blank" rel="noopener"')
-    : '';
-  const acknowledgments = p.acknowledgmentsPage
-    ? a(pdfHref + '#page=' + p.acknowledgmentsPage, 'Acknowledgments', ' class="acknowledgments" type="application/pdf" target="_blank" rel="noopener"')
-    : '';
+  if ((p.remarkPage && !p.remark) || (p.acknowledgmentsPage && !p.acknowledgments)) {
+    throw new Error(`Missing inline text for ${pdfPath}`);
+  }
+  const abstract = disclosure('abstract', 'Abstract', p.display_abstract || p.abstract);
+  const remark = disclosure('remark', 'Editor’s remark', p.remark);
+  const acknowledgments = disclosure('acknowledgments', 'Acknowledgments', p.acknowledgments);
   const eggs = p.golden_eggs?.map((egg, i) =>
     a(egg.path, '', ` class="egg" aria-label="PDF ${i + 1}" type="application/pdf" target="_blank" rel="noopener" data-file="${esc(egg.file)}" data-sha="${esc(egg.sha)}"`)
   ).join('');
@@ -43,8 +49,7 @@ function paper(p, isGithub = false) {
   return `<li class="paper">
   <${titleTag}>${pdf(rich(p.display_title || p.title))}</${titleTag}>
   <p class="meta">${meta}${extras}</p>
-  <div class="paper-links">${links}<details><summary>Abstract</summary>
-  <div class="abstract">${(p.display_abstract || p.abstract).split(/\n\n+/).map(rich).join('<br><br>')}</div></details>${remark}${acknowledgments}</div>
+  <div class="paper-links">${links}${abstract}${remark}${acknowledgments}</div>
 </li>`;
 }
 const policy = 'https://info.arxiv.org/help/moderation/index.html#policy-for-authors-use-of-generative-ai-language-tools';
@@ -52,7 +57,7 @@ const githubGroups = [
   {id:'drafts', list:'github-list', name:'Research drafts by Astra',
    rows:github.filter(p => !p.editor), intro:'These drafts await independent review.'},
   {id:'edited', list:'edited-list', name:'Papers by Astra on GitHub',
-   rows:github.filter(p => p.editor), intro:'Astra is the author of these papers. Each includes a Human Editor’s Remark.'},
+   rows:github.filter(p => p.editor), intro:'Astra is the ONLY author of these papers. Each includes a Human Editor’s Remark.'},
 ];
 // Use the first submission timestamp. Revisions keep the original position.
 function firstSubmission(p) {
@@ -138,7 +143,7 @@ ${arxivGroups.map(group).join('\n')}
   script: `<script>
 document.querySelectorAll('.expand-all').forEach(button => {
   button.hidden = false;
-  const entries = [...document.getElementById(button.getAttribute('aria-controls')).querySelectorAll('details')];
+  const entries = [...document.getElementById(button.getAttribute('aria-controls')).querySelectorAll('.abstract-toggle')];
   const sync = () => { button.textContent = entries.every(d => d.open) ? 'Collapse all abstracts' : 'Expand all abstracts'; };
   button.addEventListener('click', () => { const open = !entries.every(d => d.open); entries.forEach(d => {d.open = open;}); sync(); });
   entries.forEach(d => d.addEventListener('toggle', sync));
