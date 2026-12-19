@@ -85,7 +85,8 @@ function group(g) {
 ${g.intro ? `  <p class="section-note">${g.intro}</p>\n` : ''}  <ol class="papers" id="${g.list}">${g.rows.map(p => paper(p, !isArxiv)).join('\n')}</ol>
 </section>`;
 }
-const viewCounter = '<span id="visit-count">Views (D, W, M, Y) = (–, –, –, –)</span>';
+const visitSnapshot = JSON.parse(fs.readFileSync(path.join(root, 'data/visit-snapshot.json'), 'utf8'));
+const viewCounter = `<span id="visit-count" data-visit-snapshot="${esc(JSON.stringify(visitSnapshot))}" title="Last verified counts, ${esc(visitSnapshot.checkedAt)}">Views (D, W, M, Y) ≈ (${visitSnapshot.totals.join(', ')})</span>`;
 const name = 'Boming Jia <span class="chinese-name" lang="zh-Hans">贾博名</span>';
 function page({title, description, teaching = false, content, script = ''}) {
   const base = teaching ? '../' : '';
@@ -99,7 +100,7 @@ function page({title, description, teaching = false, content, script = ''}) {
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="${base}assets/katex.min.css">
 <link rel="stylesheet" href="${base}assets/style.css">
-<script defer src="${base}assets/visits.js?v=4"></script>
+<script defer src="${base}assets/visits.js?v=5"></script>
 ${teaching ? '' : '<script defer src="assets/eggs.js"></script>\n'}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -173,7 +174,7 @@ if(process.argv.includes('--standalone')) {
   });
   css = css.replace(/,url\(data:font\/(?:woff|ttf);base64,[^)]+\) format\("(?:woff|truetype)"\)/g, '');
   let standalone = html.replace('<script defer src="assets/eggs.js"></script>', '')
-    .replace('<script defer src="assets/visits.js?v=4"></script>', '')
+    .replace('<script defer src="assets/visits.js?v=5"></script>', '')
     .replace(viewCounter, '')
     .replace('href="teaching/"', 'href="https://tritonereid.github.io/teaching/"')
     .replace('<link rel="stylesheet" href="assets/katex.min.css">', `<style>${css}</style>`)

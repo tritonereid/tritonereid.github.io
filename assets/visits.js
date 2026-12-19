@@ -3,14 +3,17 @@
   if (!counter || location.origin !== 'https://tritonereid.github.io') return;
 
   const service = 'https://tritonereid-visits.spunkymorningglory16.chatgpt.site';
-  const placeholder = counter.textContent;
   let firstView = true;
   let pending = false;
   let last = null;
   const cacheKey = 'page-view-totals';
 
-  function beijingDay() {
-    return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  function beijingPeriods(time) {
+    const local = new Date(time + 8 * 3600000);
+    const day = local.toISOString().slice(0, 10);
+    const daysSinceMonday = (local.getUTCDay() + 6) % 7;
+    const monday = new Date(+local - daysSinceMonday * 86400000).toISOString().slice(0, 10);
+    return [day, monday, day.slice(0, 7), day.slice(0, 4)];
   }
 
   function valid(totals) {
@@ -31,20 +34,31 @@
     return value === 1000 ? '1' + suffixes[unit + 1] : value + suffixes[unit];
   }
 
-  function display(totals, stale) {
-    counter.textContent = 'Views (D, W, M, Y) ' + (stale ? '≈' : '=') + ' (' + totals.map(formatViews).join(', ') + ')';
-    if (stale) counter.title = 'Last available counts';
+  function display(snapshot, stale) {
+    const current = beijingPeriods(Date.now());
+    const saved = snapshot ? beijingPeriods(snapshot.time) : [];
+    const values = current.map((period, i) => period === saved[i] ? formatViews(snapshot.totals[i]) : '–');
+    const approximate = stale && values.some(value => value !== '–');
+    counter.textContent = 'Views (D, W, M, Y) ' + (approximate ? '≈' : '=') + ' (' + values.join(', ') + ')';
+    if (approximate) counter.title = 'Last verified counts, ' + new Date(snapshot.time).toISOString();
+    else if (!snapshot || values.every(value => value === '–')) counter.title = 'Counts temporarily unavailable';
     else counter.removeAttribute('title');
   }
 
-  // Only public totals, in this tab, for the current Beijing day.
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(cacheKey));
-    if (saved && saved.day === beijingDay() && valid(saved.totals)) {
-      last = saved;
-      display(saved.totals, true);
-    }
-  } catch { /* Storage can be disabled. */ }
+  function considerSnapshot(load) {
+    try {
+      const saved = JSON.parse(load());
+      if (!saved || !valid(saved.totals)) return;
+      // Older tabs stored only the Beijing date.
+      const time = Date.parse(saved.checkedAt ?? saved.day + 'T00:00:00+08:00');
+      if (time > 0 && time <= Date.now() && (!last || time > last.time)) last = { time, totals: saved.totals };
+    } catch { /* The snapshot or local storage may be unavailable. */ }
+  }
+
+  considerSnapshot(() => counter.dataset.visitSnapshot);
+  considerSnapshot(() => sessionStorage.getItem(cacheKey));
+  considerSnapshot(() => localStorage.getItem(cacheKey));
+  display(last, true);
 
   async function request(record) {
     const controller = new AbortController();
@@ -70,22 +84,17 @@
     pending = true;
     const record = firstView;
     firstView = false;
-    if (last && last.day !== beijingDay()) {
-      counter.textContent = placeholder;
-      last = null;
-    }
     try {
       // A lost POST response may already have counted. Only retry with a read.
       const totals = await (record ? request(true).catch(() => request(false)) : request(false));
-      last = { day: beijingDay(), totals };
-      display(totals, false);
+      last = { time: Date.now(), totals };
+      display(last, false);
       try {
-        sessionStorage.setItem(cacheKey, JSON.stringify(last));
+        // Store only the public aggregates so another tab can recover them.
+        localStorage.setItem(cacheKey, JSON.stringify({ checkedAt: new Date(last.time).toISOString(), totals }));
       } catch { /* Fresh totals are still visible. */ }
     } catch {
-      // Leave the footer visible even when the service cannot be reached.
-      if (last) display(last.totals, true);
-      else counter.title = 'Counts temporarily unavailable';
+      display(last, true);
     } finally {
       pending = false;
     }
