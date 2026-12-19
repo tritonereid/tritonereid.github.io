@@ -20,7 +20,7 @@ function disclosure(kind, label, text) {
   <div class="paper-text ${kind}">${body}</div></details>`;
 }
 function paper(p, isGithub = false) {
-  const pdfPath = isGithub ? `papers/${path.basename(new URL(p.latest_pdf_url).pathname)}` : `papers/arxiv-${p.arxiv_id}.pdf`;
+  const pdfPath = isGithub ? p.site_pdf ?? `papers/${path.basename(new URL(p.latest_pdf_url).pathname)}` : `papers/arxiv-${p.arxiv_id}.pdf`;
   const pdfFile = fs.readFileSync(path.join(root, pdfPath));
   if (pdfFile.subarray(0, 5).toString() !== '%PDF-') throw new Error(`Invalid PDF: ${pdfPath}`);
   const pdfHref = isGithub ? `${pdfPath}?v=${encodeURIComponent(p.version)}` : pdfPath;
@@ -184,7 +184,7 @@ if(process.argv.includes('--standalone')) {
       }
     }
     for (const version of paper.previous_versions || []) {
-      const pdfPath = 'papers/' + path.basename(new URL(version.pdf_url).pathname);
+      const pdfPath = version.site_pdf ?? 'papers/' + path.basename(new URL(version.pdf_url).pathname);
       embeddedPdfs[pdfPath] = fs.readFileSync(path.join(root, pdfPath)).toString('base64');
     }
   }
