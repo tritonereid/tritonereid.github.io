@@ -18,8 +18,22 @@
       totals.every(n => Number.isSafeInteger(n) && n >= 0);
   }
 
+  const suffixes = ['', 'k', 'm', 'b', 't', 'q'];
+
+  function formatViews(count) {
+    if (count < 1000) return String(count);
+    // Round before choosing the suffix so 995,000 becomes 1m.
+    let value = Number(count.toPrecision(2));
+    let unit = 0;
+    while (value >= 1000) {
+      value /= 1000;
+      unit++;
+    }
+    return value + suffixes[unit];
+  }
+
   function display(totals, stale) {
-    counter.textContent = 'Views (D, W, M, Y) ' + (stale ? '≈' : '=') + ' (' + totals.join(', ') + ')';
+    counter.textContent = 'Views (D, W, M, Y) ' + (stale ? '≈' : '=') + ' (' + totals.map(formatViews).join(', ') + ')';
     if (stale) counter.title = 'Last available counts';
     else counter.removeAttribute('title');
   }

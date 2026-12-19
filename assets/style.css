@@ -104,6 +104,10 @@ footer > :first-child { white-space: nowrap; }
 @media (max-width: 390px) {
   #visit-count { font-size: clamp(.6875rem, 3.05vw, .75rem); word-spacing: -.12em; }
 }
+@media (max-width: 359px) {
+  footer { font-size: 13px; gap: 4px; }
+  #visit-count { font-size: .625rem; word-spacing: -.18em; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
   :root { color-scheme: light; --bg: #fff; --ink: #252a30; --muted: #656b73; --blue: #256352; --line: #e1e5e8; --paper-title: #28584c; --abstract: #41484e; }
