@@ -3,7 +3,7 @@
   "scope": "GitHub Pages PDF inventory and standalone HTML.",
   "all_pdfs_same_site": true,
   "standalone_offline_verified": true,
-  "pdf_count": 20,
+  "pdf_count": 21,
   "pdfs": [
     {
       "path": "assets/Boming_Jia_CV.pdf",
@@ -73,6 +73,18 @@
       "pdf_title": "Normality of the commuting scheme",
       "source_url": "https://raw.githubusercontent.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/main/golden-egg/Normality_of_the_commuting_scheme.pdf",
       "verified_on": "2026-12-18",
+      "embedded_offline_sha256_matches": true
+    },
+    {
+      "path": "papers/Type_A_Isospectral_Commuting_Variety-v1.0.3.pdf",
+      "content_type": "application/pdf",
+      "bytes": 619204,
+      "sha256": "a959edecea27205fbf4d948819896fb29f737e246afb99b6adf4a12c71a89caf",
+      "pages": 38,
+      "pdf_title": "Normality of the type A isospectral commuting variety",
+      "source_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/download/v1.0.3/Type_A_Isospectral_Commuting_Variety.pdf",
+      "version": "v1.0.3",
+      "verified_on": "2026-12-19",
       "embedded_offline_sha256_matches": true
     },
     {

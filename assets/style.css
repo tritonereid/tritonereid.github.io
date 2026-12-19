@@ -187,6 +187,17 @@ footer > :first-child { white-space: nowrap; }
 /* Keep short inline expressions together in the principal symbols abstract. */
 #edited .paper:has(a[href$="/principal-symbols-horospherical-spaces"]) .abstract .katex { white-space: nowrap; display: inline-block; }
 
+/* Keep the long formulas in the type A abstract within the text column. */
+#drafts .paper:has(a[href$="/type-a-isospectral-commuting-variety"]) .abstract .katex:has(.op-symbol, .x-arrow) {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow-x: auto;
+  padding-block: .15em;
+  vertical-align: middle;
+  font-size: clamp(14px, (100vw - 90px) / 17.25, 1.02em);
+}
+
 #papers { margin-top: 55px; }
 #papers-heading { font-size: 32px; letter-spacing: -.35px; margin: 0; }
 #papers .work-group { margin-top: 40px; }
