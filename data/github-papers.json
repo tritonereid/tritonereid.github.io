@@ -40,6 +40,11 @@
         "previous_paths": [
           "papers/2.pdf"
         ]
+      },
+      {
+        "path": "papers/3-v7.pdf",
+        "file": "Joseph_surjectivity_v7.pdf",
+        "sha": "69c2d9342fcf4f46c5feda8118cac608fbe8b45e"
       }
     ]
   },

@@ -99,7 +99,7 @@ function page({title, description, teaching = false, content, script = ''}) {
 <meta name="description" content="${esc(description)}">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="${base}assets/katex.min.css">
-<link rel="stylesheet" href="${base}assets/style.css">
+<link rel="stylesheet" href="${base}assets/style.css?v=2">
 <script defer src="${base}assets/visits.js?v=5"></script>
 ${teaching ? '' : '<script defer src="assets/eggs.js"></script>\n'}</head>
 <body>
@@ -144,6 +144,9 @@ ${githubGroups.map(group).join('\n')}
 ${arxivGroups.map(group).join('\n')}
 </section>`,
   script: `<script>
+document.querySelectorAll('.egg').forEach(egg => {
+  egg.style.setProperty('--egg-angle', (Math.random() * 60 - 30).toFixed(2) + 'deg');
+});
 document.querySelectorAll('.expand-all').forEach(button => {
   button.hidden = false;
   const entries = [...document.getElementById(button.getAttribute('aria-controls')).querySelectorAll('.abstract-toggle')];
@@ -178,7 +181,7 @@ if(process.argv.includes('--standalone')) {
     .replace(viewCounter, '')
     .replace('href="teaching/"', 'href="https://tritonereid.github.io/teaching/"')
     .replace('<link rel="stylesheet" href="assets/katex.min.css">', `<style>${css}</style>`)
-    .replace('<link rel="stylesheet" href="assets/style.css">', `<style>${fs.readFileSync(path.join(root,'assets/style.css'),'utf8')}</style>`)
+    .replace('<link rel="stylesheet" href="assets/style.css?v=2">', `<style>${fs.readFileSync(path.join(root,'assets/style.css'),'utf8')}</style>`)
     .replace('src="assets/boming-jia.jpg"', `src="data:image/jpeg;base64,${fs.readFileSync(path.join(root,'assets/boming-jia.jpg')).toString('base64')}"`);
   const embeddedPdfs = {};
   // Keep archived PDFs in the offline copy without listing them on the homepage.

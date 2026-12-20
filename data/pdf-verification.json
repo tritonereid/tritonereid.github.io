@@ -1,9 +1,9 @@
 {
-  "verified_on": "2026-12-19",
+  "verified_on": "2026-12-20",
   "scope": "GitHub Pages PDF inventory and standalone HTML.",
   "all_pdfs_same_site": true,
   "standalone_offline_verified": true,
-  "pdf_count": 21,
+  "pdf_count": 22,
   "pdfs": [
     {
       "path": "assets/Boming_Jia_CV.pdf",
@@ -74,6 +74,18 @@
       "source_url": "https://raw.githubusercontent.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/main/golden-egg/Normality_of_the_commuting_scheme.pdf",
       "verified_on": "2026-12-18",
       "embedded_offline_sha256_matches": true
+    },
+    {
+      "path": "papers/3-v7.pdf",
+      "content_type": "application/pdf",
+      "bytes": 333683,
+      "sha256": "76b2fcbb0f098558453446c18fdc6644aa995339c9fcd5c31b4b14c49ec58d78",
+      "pages": 4,
+      "pdf_title": "On the Joseph Restriction Theorem",
+      "source_url": "https://raw.githubusercontent.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/main/golden-egg/Joseph_surjectivity_v7.pdf",
+      "verified_on": "2026-12-20",
+      "embedded_offline_sha256_matches": true,
+      "version": "v7"
     },
     {
       "path": "papers/Type_A_Isospectral_Commuting_Variety-v1.0.3.pdf",
