@@ -95,7 +95,7 @@ function page({title, description, teaching = false, content, script = ''}) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boming Jia | ${esc(title)}</title>
+<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="${base}assets/katex.min.css">
@@ -123,7 +123,7 @@ ${script ? script + '\n' : ''}</body>
 }
 
 const html = page({
-  title: 'Mathematics',
+  title: 'Boming Jia’s Webpage',
   description: 'Boming Jia, postdoctoral researcher at YMSC, Tsinghua University. Geometric representation theory, symplectic singularities, nilpotent orbits, and quiver varieties.',
   content: `<div class="intro" id="about">
   <div class="intro-text">
@@ -160,7 +160,7 @@ fs.writeFileSync(path.join(root, 'index.html'), html);
 console.log(`Built index.html: ${arxiv.length} arXiv papers + ${github.length} GitHub papers.`);
 
 const teaching = page({
-  title: 'Teaching',
+  title: 'Boming Jia | Teaching',
   description: 'Teaching and lecture notes by Boming Jia.',
   teaching: true,
   content: ''
