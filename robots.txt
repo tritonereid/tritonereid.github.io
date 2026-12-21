@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://tritonereid.github.io/sitemap.xml

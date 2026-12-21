@@ -88,8 +88,26 @@ ${g.intro ? `  <p class="section-note">${g.intro}</p>\n` : ''}  <ol class="paper
 const visitSnapshot = JSON.parse(fs.readFileSync(path.join(root, 'data/visit-snapshot.json'), 'utf8'));
 const viewCounter = `<span id="visit-count" data-visit-snapshot="${esc(JSON.stringify(visitSnapshot))}" title="Last verified counts, ${esc(visitSnapshot.checkedAt)}">Views (D, W, M, Y) ≈ (${visitSnapshot.totals.join(', ')})</span>`;
 const name = 'Boming Jia <span class="chinese-name" lang="zh-Hans">贾博名</span>';
+const homeUrl = 'https://tritonereid.github.io/';
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: homeUrl,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Boming Jia',
+    givenName: 'Boming',
+    familyName: 'Jia',
+    alternateName: '贾博名',
+    url: homeUrl,
+    image: homeUrl + 'assets/boming-jia.jpg',
+    sameAs: 'https://github.com/tritonereid'
+  }
+};
 function page({title, description, teaching = false, content, script = ''}) {
   const base = teaching ? '../' : '';
+  const profileHead = `<link rel="canonical" href="${homeUrl}">
+<script type="application/ld+json">${JSON.stringify(profile, null, 2).replaceAll('<', '\\u003c')}</script>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -97,7 +115,7 @@ function page({title, description, teaching = false, content, script = ''}) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="icon" href="data:,">
+${teaching ? '' : profileHead + '\n'}<link rel="icon" href="data:,">
 <link rel="stylesheet" href="${base}assets/katex.min.css">
 <link rel="stylesheet" href="${base}assets/style.css?v=2">
 <script defer src="${base}assets/visits.js?v=5"></script>
@@ -124,7 +142,7 @@ ${script ? script + '\n' : ''}</body>
 
 const html = page({
   title: 'Boming Jia’s Webpage',
-  description: 'Boming Jia, postdoctoral researcher at YMSC, Tsinghua University. Geometric representation theory, symplectic singularities, nilpotent orbits, and quiver varieties.',
+  description: 'The academic homepage of Boming Jia (贾博名), a postdoctoral researcher at Tsinghua University. Research papers in geometric representation theory and symplectic geometry.',
   content: `<div class="intro" id="about">
   <div class="intro-text">
     <p class="biography">I am a postdoctoral researcher at Tsinghua University. I received my Ph.D. in Mathematics from the University of Chicago in 2022, under the supervision of <a href="https://mathematics.uchicago.edu/people/profile/victor-ginzburg/">Victor Ginzburg</a>.</p>
