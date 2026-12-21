@@ -1,5 +1,6 @@
 {
   "name": "boming-jia-homepage",
+  "license": "CC0-1.0",
   "private": true,
   "scripts": { "build": "node scripts/build.mjs" },
   "devDependencies": { "katex": "0.16.25" }
