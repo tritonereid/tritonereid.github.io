@@ -3,7 +3,7 @@
   "scope": "GitHub Pages PDF inventory and standalone HTML.",
   "all_pdfs_same_site": true,
   "standalone_offline_verified": true,
-  "pdf_count": 23,
+  "pdf_count": 24,
   "pdfs": [
     {
       "path": "assets/Boming_Jia_CV.pdf",
@@ -278,6 +278,18 @@
       "pdf_title": "Subject:         ",
       "source_url": "https://arxiv.org/pdf/2112.08649",
       "version": "v2",
+      "embedded_offline_sha256_matches": true
+    },
+    {
+      "path": "papers/leavesv2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 648532,
+      "sha256": "e4db9779466b3a53c9eaf8c23ee9372f9b6a6e04d1582c6e8bbb8a479315e278",
+      "pages": 47,
+      "pdf_title": "Leaves and Symplectic Singularities",
+      "source_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/download/v2/leavesv2.pdf",
+      "version": "v2",
+      "verified_on": "2026-12-21",
       "embedded_offline_sha256_matches": true
     }
   ]

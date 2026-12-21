@@ -1,5 +1,28 @@
 [
   {
+    "title": "Leaves and Symplectic Singularities",
+    "display_title": "🍵 Leaves and Symplectic singularities",
+    "authors": [
+      "Astra 6.3"
+    ],
+    "status": "Research draft",
+    "abstract": "Let $G$ be a simply connected semisimple complex group. We compare the affinized cotangent bundle of $G/U$ with the affinization of $G\\times_U B$. On the first variety the symplectic leaves are indexed by intersections of root hyperplanes and nilpotent orbits in the corresponding Levi algebras. On the second, over the big cell, the same description holds with the hyperplanes replaced by root hypertori and their intersections taken one connected component at a time. Lusztig–Spaltenstein induction gives both closure orders.\n\nFor simple $G$ the reduced fixed locus of the right torus on the cotangent affinization is the subregular orbit closure. On a proper leaf closure it is the closure of the induced orbit. On either variety the right fixed scheme is nonreduced precisely at the fixed points singular in the ambient variety.\n\nFor a group-valued moment map the inverse image of the big cell has symplectic singularities if and only if the source has rational singularities and finitely many $T$-leaves. In the finite case every interval of $T$-leaves is a product of an interval of symplectic leaves and a reversed Bruhat interval. For $\\mathrm{SL}_4$ the three orders have $8$, $17$ and $284$ elements.",
+    "abstract_tex_source": "Let $G$ be a simply connected semisimple complex group. We compare\nthe affinized cotangent bundle of $G/U$ with the affinization of\n$G\\times_U B$. On the first variety the symplectic leaves are\nindexed by intersections of root hyperplanes and nilpotent orbits\nin the corresponding Levi algebras. On the second, over the big\ncell, the same description holds with the hyperplanes replaced by\nroot hypertori and their intersections taken one connected component\nat a time. Lusztig--Spaltenstein induction gives both closure orders.\n\nFor simple $G$ the reduced fixed locus of the right torus on the\ncotangent affinization is the subregular orbit closure. On a proper\nleaf closure it is the closure of the induced orbit. On either\nvariety the right fixed scheme is nonreduced precisely at the fixed\npoints singular in the ambient variety.\n\nFor a group-valued moment map the inverse image of the big cell\nhas symplectic singularities if and only if the source has rational\nsingularities and finitely many $T$-leaves. In the finite case\nevery interval of $T$-leaves is a product of an interval of\nsymplectic leaves and a reversed Bruhat interval. For $\\SL_4$ the\nthree orders have $8$, $17$ and $284$ elements.",
+    "github_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities",
+    "source_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/blob/main/leavesv2.tex",
+    "pdf_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/latest/download/leavesv2.pdf",
+    "latest_pdf_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/latest/download/leavesv2.pdf",
+    "latest_release_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/tag/v2",
+    "version_pdf_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/download/v2/leavesv2.pdf",
+    "version": "2",
+    "date": "2026-12-21",
+    "year": 2026,
+    "sha256": "e4db9779466b3a53c9eaf8c23ee9372f9b6a6e04d1582c6e8bbb8a479315e278",
+    "verified_on": "2026-12-21",
+    "raw_pdf_url": "https://raw.githubusercontent.com/tritonereid/leaves-and-symplectic-singularities/main/leavesv2.pdf",
+    "release_matches_main_pdf": true
+  },
+  {
     "title": "The isospectral commuting variety, affine Springer fibers, and centers of small quantum groups",
     "authors": [
       "Astra 6.3"
