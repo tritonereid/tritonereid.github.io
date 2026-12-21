@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="95 55 700 728">
+  <defs>
+    <linearGradient id="fur" x1=".25" y1=".04" x2=".56" y2=".88">
+      <stop stop-color="#ffc50a"/>
+      <stop offset=".29" stop-color="#ffdb5d"/>
+      <stop offset=".53" stop-color="#ffcf18"/>
+      <stop offset="1" stop-color="#ffdc4d"/>
+    </linearGradient>
+    <linearGradient id="chin" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".75" stop-color="#fffdfb"/>
+      <stop offset="1" stop-color="#ebdfce"/>
+    </linearGradient>
+    <linearGradient id="brow" x2="0" y2="1">
+      <stop stop-color="#fff4a4"/>
+      <stop offset="1" stop-color="#fffacc"/>
+    </linearGradient>
+    <linearGradient id="ear" x2=".2" y2="1">
+      <stop stop-color="#c88006"/>
+      <stop offset="1" stop-color="#ffcf11"/>
+    </linearGradient>
+    <linearGradient id="nose" x2=".85" y2=".9">
+      <stop stop-color="#9b691a"/>
+      <stop offset=".55" stop-color="#5b3407"/>
+      <stop offset="1" stop-color="#301903"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fur)" stroke="#d79010" stroke-width="16" stroke-linejoin="round" d="M134 357C132 300 166 253 222 225C227 157 225 79 250 90C276 101 316 159 347 180Q382 171 411 187Q473 169 542 187C581 149 674 58 708 77C736 96 735 226 736 277Q787 377 771 500C750 690 590 766 423 764C182 763 94 638 116 478Z"/>
+  <path fill="url(#ear)" d="M247 205Q247 142 254 128Q273 147 300 186Z"/>
+  <path fill="url(#ear)" d="M606 208Q676 104 691 129Q707 165 700 266Z"/>
+  <path fill="none" stroke="#d79010" stroke-width="15" stroke-linecap="round" d="M222 225Q277 195 347 180M411 187Q398 195 389 220"/>
+  <path fill="url(#brow)" d="M148 349C176 246 304 242 327 349ZM406 349C449 239 607 246 647 350Z"/>
+  <path fill="url(#chin)" d="M124 529C210 467 328 451 486 504Q611 541 763 490C741 688 581 755 422 755C220 755 128 662 124 529Z"/>
+  <g fill="#fff" stroke="#765026" stroke-width="17">
+    <rect x="114" y="348" width="219" height="88" rx="44"/>
+    <rect x="405" y="348" width="247" height="88" rx="44"/>
+  </g>
+  <g fill="#090403">
+    <circle cx="282" cy="392" r="45"/>
+    <circle cx="607" cy="393" r="45"/>
+  </g>
+  <path fill="none" stroke="#543009" stroke-width="26" stroke-linecap="round" d="M308 515Q304 609 258 583M308 533C303 606 393 627 452 578"/>
+  <path fill="url(#nose)" d="M266 477C263 456 299 463 321 463C358 464 387 464 369 498Q340 531 305 532Q278 529 266 477Z"/>
+</svg>

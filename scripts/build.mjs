@@ -120,7 +120,7 @@ function page({title, description, teaching = false, content, script = ''}) {
 <meta name="description" content="${esc(description)}">
 ${teaching ? '' : profileHead + '\n'}<link rel="icon" href="data:,">
 <link rel="stylesheet" href="${base}assets/katex.min.css">
-<link rel="stylesheet" href="${base}assets/style.css?v=2">
+<link rel="stylesheet" href="${base}assets/style.css?v=3">
 <script defer src="${base}assets/visits.js?v=5"></script>
 ${teaching ? '' : '<script defer src="assets/eggs.js"></script>\n'}</head>
 <body>
@@ -137,7 +137,7 @@ ${teaching ? '' : '<script defer src="assets/eggs.js"></script>\n'}</head>
 <main id="main">
 ${content}
 </main>
-<footer><span>Good Luck！</span>${viewCounter}</footer>
+<footer><span>Good Luck！<a class="doge" href="${base}assets/cc0.jpg" target="_blank" rel="noopener" aria-label="Doge — open image"><img src="${base}assets/doge.svg" alt="Doge" width="22" height="22"></a></span>${viewCounter}</footer>
 </div>
 ${script ? script + '\n' : ''}</body>
 </html>`;
@@ -200,9 +200,10 @@ if(process.argv.includes('--standalone')) {
   let standalone = html.replace('<script defer src="assets/eggs.js"></script>', '')
     .replace('<script defer src="assets/visits.js?v=5"></script>', '')
     .replace(viewCounter, '')
+    .replace('src="assets/doge.svg"', `src="data:image/svg+xml;base64,${fs.readFileSync(path.join(root,'assets/doge.svg')).toString('base64')}"`)
     .replace('href="teaching/"', 'href="https://tritonereid.github.io/teaching/"')
     .replace('<link rel="stylesheet" href="assets/katex.min.css">', `<style>${css}</style>`)
-    .replace('<link rel="stylesheet" href="assets/style.css?v=2">', `<style>${fs.readFileSync(path.join(root,'assets/style.css'),'utf8')}</style>`)
+    .replace('<link rel="stylesheet" href="assets/style.css?v=3">', `<style>${fs.readFileSync(path.join(root,'assets/style.css'),'utf8')}</style>`)
     .replace('src="assets/boming-jia.jpg"', `src="data:image/jpeg;base64,${fs.readFileSync(path.join(root,'assets/boming-jia.jpg')).toString('base64')}"`);
   const embeddedPdfs = {};
   // Keep archived PDFs in the offline copy without listing them on the homepage.
@@ -240,6 +241,9 @@ if(process.argv.includes('--standalone')) {
     link.target = '_blank';
     link.rel = 'noopener';
   });
+  const photo = atob('${fs.readFileSync(path.join(root,'assets/cc0.jpg')).toString('base64')}');
+  const bytes = Uint8Array.from(photo, char => char.charCodeAt(0));
+  document.querySelector('.doge').href = URL.createObjectURL(new Blob([bytes], {type:'image/jpeg'}));
   source.remove();
 })();
 </script>`;
