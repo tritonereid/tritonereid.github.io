@@ -1,9 +1,9 @@
 {
-  "verified_on": "2026-12-20",
+  "verified_on": "2026-12-21",
   "scope": "GitHub Pages PDF inventory and standalone HTML.",
   "all_pdfs_same_site": true,
   "standalone_offline_verified": true,
-  "pdf_count": 22,
+  "pdf_count": 23,
   "pdfs": [
     {
       "path": "assets/Boming_Jia_CV.pdf",
@@ -161,6 +161,18 @@
       "embedded_offline_sha256_matches": true
     },
     {
+      "path": "papers/The_Minimal_Leaf-v1.0.2.pdf",
+      "content_type": "application/pdf",
+      "bytes": 290903,
+      "sha256": "33ca2fbca75c0c41ffa0946bf366ef88055f635868700bc044e668bf7266660b",
+      "pages": 14,
+      "pdf_title": "The Minimal Leaf of T*(G/U)^aff",
+      "source_url": "https://github.com/tritonereid/minimal-leaf-cotangent-basic-affine-space/releases/download/v1.0.2/The_Minimal_Leaf.pdf",
+      "version": "v1.0.2",
+      "verified_on": "2026-12-21",
+      "embedded_offline_sha256_matches": true
+    },
+    {
       "path": "papers/The_Minimal_Leaf.pdf",
       "http_status": 200,
       "content_type": "application/pdf",
@@ -168,7 +180,7 @@
       "sha256": "cc3e73369db54e1eb41b378b0a231f849fdab6b453f4f970ad635c4f34706aab",
       "pages": 14,
       "pdf_title": "The Minimal Leaf of T*(G/U)^aff",
-      "source_url": "https://github.com/tritonereid/minimal-leaf-cotangent-basic-affine-space/releases/latest/download/The_Minimal_Leaf.pdf",
+      "source_url": "https://github.com/tritonereid/minimal-leaf-cotangent-basic-affine-space/releases/download/v1.0.1/The_Minimal_Leaf.pdf",
       "version": "v1.0.1",
       "embedded_offline_sha256_matches": true
     },
