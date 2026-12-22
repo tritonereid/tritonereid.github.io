@@ -1,0 +1,2 @@
+# Needed only when adding or refreshing search copies of PDFs.
+PyMuPDF==1.26.6

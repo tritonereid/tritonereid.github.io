@@ -1,0 +1,92 @@
+{
+  "papers/leaves-and-symplectic-singularities.pdf": {
+    "source": "papers/leavesv5.pdf",
+    "input": "5ad8e338b730c1136efedc0ed0baf20a04398fba4b86996854c5f8b9dfadcb35",
+    "sha256": "6609bfcb9f71516faebb042e728cb50fd0fc762b1e4361867656cfac14366865"
+  },
+  "papers/isospectral-commuting-variety-and-affine-springer-fibers.pdf": {
+    "source": "papers/fiberv101.pdf",
+    "input": "31a2757ae7c8378c25ee577ad1341adc241effd6d0fded8c444abedd90bde31d",
+    "sha256": "f90314e6acb3dc8f18c941290daa2519a19e4e424bac2da0d3ba8129563ca374"
+  },
+  "papers/zero-fiber-and-gordons-quotient.pdf": {
+    "source": "papers/1.pdf",
+    "input": "946181d3856066d321fc3d4f935b3102eb8e805d8d8c97b0e0da57d7fc04ddfc",
+    "sha256": "b8dc43e8f35a5ae55312366beff668f80fb7985db277cd8a8d199af7721051ae"
+  },
+  "papers/normality-of-the-commuting-scheme.pdf": {
+    "source": "papers/2-v2.pdf",
+    "input": "cdca58283d4df7180139e9134d13312896ee309d4ec424c9ec08e1068552ba6a",
+    "sha256": "3e7ceca4aeaf8774e54637e63b18dc7aab82d688647322783bf7eac1712fbf79"
+  },
+  "papers/joseph-restriction-theorem.pdf": {
+    "source": "papers/3-v7.pdf",
+    "input": "f7a1cd2410e7704c161bee6efac4abd3488f9ae5786dfe7ec678847894f975a7",
+    "sha256": "bcc45b1ea18ab137fb86e008235fa5c50e931b64018b217befadfaa3cc781be1"
+  },
+  "papers/type-a-isospectral-commuting-variety.pdf": {
+    "source": "papers/Type_A_Isospectral_Commuting_Variety-v1.0.3.pdf",
+    "input": "cc69363f02c4e6ee780504a621915ad078d4a5c87aff5413bff496b0328a8737",
+    "sha256": "27c75b7d1ef019cf704939b8d75b5e289a9d9dadb248ec0ba1ce8593ab942a99"
+  },
+  "papers/principal-symbols-horospherical-spaces.pdf": {
+    "source": "papers/principal-symbols-horospherical-spaces-v1.0.0.pdf",
+    "input": "e84854bd92f91eef9792c1b3ce9bb3031d2ab8d1330633a9567f03322eaa10ea",
+    "sha256": "351d019ad916d97fa24d9556bfdc6b0725804bf5884718bd65d652ff31c4cfa5"
+  },
+  "papers/springer-fiber-restriction.pdf": {
+    "source": "papers/A_Restriction_Theorem_for_Springer_Fibers.pdf",
+    "input": "a445cd9f47c42ebec20c5b7a2b31636f0192bf1d8e3a6f31b3e7f90b24133bd1",
+    "sha256": "70e5254346f924cc9d64f6f7df0e2515aac9113627fdda4e75519c729fe080bb"
+  },
+  "papers/minimal-orbital-scheme.pdf": {
+    "source": "papers/On_the_Minimal_Orbital_Scheme.pdf",
+    "input": "988256d43a0ff02fb19a1baa75017feadf632ba63ace7f9ba75eb19d3dc4ba94",
+    "sha256": "e9dcdd94a93361a27d18d84d9b2afbca0688e06a76a418b64709928fa8a7df0d"
+  },
+  "papers/minimal-leaf-cotangent-basic-affine-space.pdf": {
+    "source": "papers/The_Minimal_Leaf-v1.0.2.pdf",
+    "input": "f517896c2b0109a70a286a20c57491ae32f1d8623a83e5b7ae12f4a330b479ba",
+    "sha256": "a193729c5ac307a6550af87bb93d52bca00ee4491bf9350757b95ac4a61a36af"
+  },
+  "papers/hitchin-conjecture-sl-n-odd-prime-degree.pdf": {
+    "source": "papers/arxiv-2609.12118.pdf",
+    "input": "978f47063f4c4415a4dbfc988cc2b039fc34122979c2978d5e8c54b3693b6cbc",
+    "sha256": "ec4df9a96a34396d3869b6c4851f1aaf3975235dde6ba8d6a26eb1058622d374"
+  },
+  "papers/next-to-minimal-orbit-e7.pdf": {
+    "source": "papers/arxiv-2609.29537.pdf",
+    "input": "6cb9a5b9e1b5199d4e041572acf998ba3ad361aafc0aa22a6c4d2e2036c09a93",
+    "sha256": "a6339226c623981d917722dbf99b934a3fb14fbcaa987ce6fe989e9155f4b11f"
+  },
+  "papers/cotangent-models-of-nilpotent-orbit-closures.pdf": {
+    "source": "papers/arxiv-2608.17206.pdf",
+    "input": "5e98e83e11225e0676ac604ec8d8c00adad9512c601ee2be52ad90c480b9e5b8",
+    "sha256": "3dce173cb044297bbac490df8119b9a3bdb4573ed209bafa6a07af57e6774d72"
+  },
+  "papers/minimal-nilpotent-orbits-g2-f4-e8.pdf": {
+    "source": "papers/arxiv-2608.12985.pdf",
+    "input": "3f79493ccdbda12f4e13af46a9280dcc132b18e18391df6b56d041b19a1d636c",
+    "sha256": "0a8354c62c2a92725f4657de8bc2b02e12f5e01bf8800e06d6e071c1f1e8ad7e"
+  },
+  "papers/minimal-nilpotent-orbits-and-toric-varieties.pdf": {
+    "source": "papers/arxiv-2511.02179.pdf",
+    "input": "05b54a1284b0d318abfda8d1b436dbe45e238620d1f66bdd9ca1ea9c02001220",
+    "sha256": "4a2e26828f5c87b967bc55177da8982e19bdf40fa2c2090c05addbf8698e2604"
+  },
+  "papers/minimal-nilpotent-orbits-d-e.pdf": {
+    "source": "papers/arxiv-2501.12406.pdf",
+    "input": "acac29aaa2df08837486d072493d276770270eb7476cdb15084be41f47406bcc",
+    "sha256": "f2a27762106aeaad7ffe3b44b0da88b470d90e3d0af9c550f471976ff3d901c3"
+  },
+  "papers/highest-weight-varieties-and-narayana-numbers.pdf": {
+    "source": "papers/arxiv-2310.14302.pdf",
+    "input": "3e22f2f830b797dd464d0874bb733ed004b467de06353da9b0860c63c8535f3c",
+    "sha256": "90b13932c444e4780719ce09cd6a3b8e1c111b98dcaec348ee08af83298c3ddc"
+  },
+  "papers/affine-closure-cotangent-bundle-sl-n-u.pdf": {
+    "source": "papers/arxiv-2112.08649.pdf",
+    "input": "3471cb6d5f441e6a148f3cc2f2865d194d655b5a03955911166ce3af9c749056",
+    "sha256": "5ce6560b37b1a80a9a30cbddf8639df0cdf177b373f9859a56cd27c1fbfe29a6"
+  }
+}

@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://tritonereid.github.io/</loc>
-  </url>
+  <url><loc>https://tritonereid.github.io/</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/leaves-and-symplectic-singularities.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/isospectral-commuting-variety-and-affine-springer-fibers.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/zero-fiber-and-gordons-quotient.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/normality-of-the-commuting-scheme.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/joseph-restriction-theorem.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/type-a-isospectral-commuting-variety.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/principal-symbols-horospherical-spaces.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/springer-fiber-restriction.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/minimal-orbital-scheme.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/minimal-leaf-cotangent-basic-affine-space.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/hitchin-conjecture-sl-n-odd-prime-degree.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/next-to-minimal-orbit-e7.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/cotangent-models-of-nilpotent-orbit-closures.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/minimal-nilpotent-orbits-g2-f4-e8.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/minimal-nilpotent-orbits-and-toric-varieties.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/minimal-nilpotent-orbits-d-e.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/highest-weight-varieties-and-narayana-numbers.pdf</loc></url>
+  <url><loc>https://tritonereid.github.io/papers/affine-closure-cotangent-bundle-sl-n-u.pdf</loc></url>
 </urlset>

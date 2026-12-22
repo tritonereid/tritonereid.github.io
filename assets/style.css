@@ -69,6 +69,8 @@ summary::after { content: '+'; font-size: 17px; margin-left: 7px; color: var(--m
 details[open] summary::after { content: '−'; }
 summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .paper-text { order: 1; flex: 0 0 100%; min-width: 0; margin: 10px 0 1px; padding: 0 0 0 17px; border-left: 2px solid var(--line); font-family: Georgia, 'Times New Roman', serif; font-size: 19px; line-height: 1.8; color: var(--abstract); overflow-wrap: anywhere; }
+.keywords { margin: 1em 0 0; font: 15px/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; color: var(--muted); }
+.keywords strong { margin-right: .45em; color: var(--abstract); font-weight: 600; }
 .acknowledgments .katex { white-space: nowrap; }
 .katex { font-size: 1.03em; }
 footer { margin-top: 48px; padding-top: 19px; border-top: 1px solid var(--line); color: var(--muted); display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 15px; }

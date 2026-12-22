@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {indexPapers} from './search.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -13,14 +14,15 @@ function rich(s) {
     ? katex.renderToString(t.slice(1,-1), {throwOnError: true, output:'htmlAndMathml', strict:'error'}) : esc(t)).join('');
 }
 const a = (url, label, attr='') => `<a href="${esc(url)}"${attr}>${label}</a>`;
-function disclosure(kind, label, text) {
+function disclosure(kind, label, text, keywords = []) {
   if (!text) return '';
   const body = text.split(/\n\n+/).map(rich).join('<br><br>');
+  const subjects = keywords.length ? `<p class="keywords"><strong>Keywords</strong> ${esc(keywords.join(' · '))}</p>` : '';
   return `<details class="${kind}-toggle"><summary>${label}</summary>
-  <div class="paper-text ${kind}">${body}</div></details>`;
+  <div class="paper-text ${kind}">${body}${subjects}</div></details>`;
 }
 function paper(p, isGithub = false) {
-  const pdfPath = isGithub ? p.site_pdf ?? `papers/${path.basename(new URL(p.latest_pdf_url).pathname)}` : `papers/arxiv-${p.arxiv_id}.pdf`;
+  const {source: pdfPath, file: pdfHref, title} = search.papers.get(p);
   const pdfFile = fs.readFileSync(path.join(root, pdfPath));
   if (pdfFile.subarray(0, 5).toString() !== '%PDF-') throw new Error(`Invalid PDF: ${pdfPath}`);
   // Keep previously shared PDF URLs current, even when opened outside the homepage.
@@ -29,8 +31,7 @@ function paper(p, isGithub = false) {
     const file = path.join(root, alias);
     if (!fs.existsSync(file) || !fs.readFileSync(file).equals(pdfFile)) fs.writeFileSync(file, pdfFile);
   }
-  const pdfHref = isGithub ? `${pdfPath}?v=${encodeURIComponent(p.version)}` : pdfPath;
-  const pdf = label => a(pdfHref, label, ' type="application/pdf" target="_blank" rel="noopener"');
+  const pdf = label => a(pdfHref, label, ` type="application/pdf" target="_blank" rel="noopener" aria-label="${esc(title)} (PDF)"`);
   let meta;
   if (isGithub) {
     meta = p.authors.map(esc).join(' and ');
@@ -44,11 +45,11 @@ function paper(p, isGithub = false) {
   if ((p.remarkPage && !p.remark) || (p.acknowledgmentsPage && !p.acknowledgments)) {
     throw new Error(`Missing inline text for ${pdfPath}`);
   }
-  const abstract = disclosure('abstract', 'Abstract', p.display_abstract || p.abstract);
+  const abstract = disclosure('abstract', 'Abstract', p.display_abstract || p.abstract, p.keywords);
   const remark = disclosure('remark', 'Editor’s remark', p.remark);
   const acknowledgments = disclosure('acknowledgments', 'Acknowledgments', p.acknowledgments);
-  const eggs = p.golden_eggs?.map((egg, i) =>
-    a(egg.path, '', ` class="egg" aria-label="PDF ${i + 1}" type="application/pdf" target="_blank" rel="noopener" data-file="${esc(egg.file)}" data-sha="${esc(egg.sha)}"`)
+  const eggs = p.golden_eggs?.map(egg =>
+    a(search.papers.get(egg).file, '', ` class="egg" aria-label="${esc(egg.title)} (PDF)" type="application/pdf" target="_blank" rel="noopener" data-file="${esc(egg.file)}" data-sha="${esc(egg.sha)}"`)
   ).join('');
   const extras = eggs ? `<span class="eggs" data-repo="${esc(new URL(p.github_url).pathname)}">${eggs}</span>` : '';
   const titleTag = isGithub ? 'h3' : 'h4';
@@ -98,9 +99,11 @@ const visitSnapshot = JSON.parse(fs.readFileSync(path.join(root, 'data/visit-sna
 const viewCounter = `<span id="visit-count" data-visit-snapshot="${esc(JSON.stringify(visitSnapshot))}" title="Last verified counts, ${esc(visitSnapshot.checkedAt)}">Views (D, W, M, Y) ≈ (${visitSnapshot.totals.join(', ')})</span>`;
 const name = 'Boming Jia <span class="chinese-name" lang="zh-Hans">贾博名</span>';
 const homeUrl = 'https://tritonereid.github.io/';
+const search = indexPapers({root, homeUrl, github, arxiv: dated});
 const profile = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
+  mentions: search.articles,
   url: homeUrl,
   mainEntity: {
     '@type': 'Person',
@@ -126,7 +129,7 @@ function page({title, description, teaching = false, content, script = ''}) {
 <meta name="description" content="${esc(description)}">
 ${teaching ? '' : profileHead + '\n'}<link rel="icon" href="data:,">
 <link rel="stylesheet" href="${base}assets/katex.min.css">
-<link rel="stylesheet" href="${base}assets/style.css?v=3">
+<link rel="stylesheet" href="${base}assets/style.css?v=4">
 <script defer src="${base}assets/visits.js?v=5"></script>
 ${teaching ? '' : '<script defer src="assets/eggs.js"></script>\n'}</head>
 <body>
@@ -209,9 +212,11 @@ if(process.argv.includes('--standalone')) {
     .replace('src="assets/doge.svg"', `src="data:image/svg+xml;base64,${fs.readFileSync(path.join(root,'assets/doge.svg')).toString('base64')}"`)
     .replace('href="teaching/"', 'href="https://tritonereid.github.io/teaching/"')
     .replace('<link rel="stylesheet" href="assets/katex.min.css">', `<style>${css}</style>`)
-    .replace('<link rel="stylesheet" href="assets/style.css?v=3">', `<style>${fs.readFileSync(path.join(root,'assets/style.css'),'utf8')}</style>`)
+    .replace('<link rel="stylesheet" href="assets/style.css?v=4">', `<style>${fs.readFileSync(path.join(root,'assets/style.css'),'utf8')}</style>`)
     .replace('src="assets/boming-jia.jpg"', `src="data:image/jpeg;base64,${fs.readFileSync(path.join(root,'assets/boming-jia.jpg')).toString('base64')}"`);
   const embeddedPdfs = {};
+  // Use the unmodified release files for the portable offline edition.
+  const originalPaths = new Map([...search.papers.values()].map(p => [p.file, p.source]));
   // Keep archived PDFs in the offline copy without listing them on the homepage.
   for (const paper of github) {
     for (const alias of paper.latest_pdf_aliases || []) {
@@ -228,6 +233,7 @@ if(process.argv.includes('--standalone')) {
     }
   }
   standalone = standalone.replace(/href="((?:assets|papers)\/[^"\s?]+\.pdf)(?:\?[^"#\s]*)?(#page=\d+)?"/g, (_, pdfPath, page) => {
+    pdfPath = originalPaths.get(pdfPath) ?? pdfPath;
     const file = fs.readFileSync(path.join(root, pdfPath));
     if (file.subarray(0, 5).toString() !== '%PDF-') throw new Error(`Invalid PDF: ${pdfPath}`);
     embeddedPdfs[pdfPath] = file.toString('base64');

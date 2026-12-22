@@ -14,7 +14,16 @@
     "display_title": "A Cotangent Model for the Next-to-Minimal Orbit of $E_7$",
     "authorship": "ai-generated",
     "acknowledgmentsPage": 1,
-    "acknowledgments": "The author was supported by NSFC Grant No. 12225108 and the Shuimu Scholar Program at Tsinghua University. The author used ChatGPT extensively during the preparation of this work. He would like to thank Baohua Fu for useful discussions. He would also like to thank the model GPT-5.6 Sol for generating an earlier draft of this paper and collaborating with the author throughout the revision process."
+    "acknowledgments": "The author was supported by NSFC Grant No. 12225108 and the Shuimu Scholar Program at Tsinghua University. The author used ChatGPT extensively during the preparation of this work. He would like to thank Baohua Fu for useful discussions. He would also like to thank the model GPT-5.6 Sol for generating an earlier draft of this paper and collaborating with the author throughout the revision process.",
+    "slug": "next-to-minimal-orbit-e7",
+    "keywords": [
+      "next-to-minimal nilpotent orbit of E7",
+      "Bala–Carter label 2A1",
+      "cotangent bundle affinization",
+      "nilpotent orbit closures",
+      "Albert algebra",
+      "abelian nilradicals"
+    ]
   },
   {
     "arxiv_id": "2609.12118",
@@ -30,7 +39,17 @@
     "journal": "",
     "authorship": "ai-generated",
     "acknowledgmentsPage": 1,
-    "acknowledgments": "The author was supported by NSFC Grant No. 12225108 and the Shuimu Scholar Program in Tsinghua University. The author used ChatGPT extensively during the preparation of this work. He would like to thank the model GPT-5.6 Sol for generating an earlier draft of this paper and collaborating with the author throughout the revision process."
+    "acknowledgments": "The author was supported by NSFC Grant No. 12225108 and the Shuimu Scholar Program in Tsinghua University. The author used ChatGPT extensively during the preparation of this work. He would like to thank the model GPT-5.6 Sol for generating an earlier draft of this paper and collaborating with the author throughout the revision process.",
+    "slug": "hitchin-conjecture-sl-n-odd-prime-degree",
+    "plain_title": "Hitchin's Conjecture for sl_n in Odd Prime Degree",
+    "keywords": [
+      "Hitchin’s conjecture",
+      "Lie algebra cohomology",
+      "primitive invariant alternating forms",
+      "principal sl2 subalgebras",
+      "odd prime degrees",
+      "alternating traces"
+    ]
   },
   {
     "arxiv_id": "2608.17206",
@@ -46,7 +65,17 @@
     "journal": "",
     "authorship": "ai-generated",
     "acknowledgmentsPage": 2,
-    "acknowledgments": "The author was supported by NSFC Grant No. 12225108 and the Shuimu Scholar Program in Tsinghua University. The author used ChatGPT extensively during the preparation of this work. He would like to thank the model GPT-5.6 Sol for generating an earlier draft of this paper and collaborating with the author throughout the revision process."
+    "acknowledgments": "The author was supported by NSFC Grant No. 12225108 and the Shuimu Scholar Program in Tsinghua University. The author used ChatGPT extensively during the preparation of this work. He would like to thank the model GPT-5.6 Sol for generating an earlier draft of this paper and collaborating with the author throughout the revision process.",
+    "slug": "cotangent-models-of-nilpotent-orbit-closures",
+    "keywords": [
+      "nilpotent orbit closures",
+      "cotangent models",
+      "cotangent bundle affinization",
+      "smooth quasi-affine varieties",
+      "classical Lie algebras",
+      "Jordan partitions",
+      "fixed-point loci"
+    ]
   },
   {
     "arxiv_id": "2608.12985",
@@ -63,7 +92,16 @@
     "display_title": "Minimal Nilpotent Orbits of type $G_2$, $F_4$ and $E_8$",
     "authorship": "ai-generated",
     "acknowledgmentsPage": 2,
-    "acknowledgments": "The author was supported by NSFC Grant No. 12225108 and the Shuimu Scholar Program in Tsinghua University. The author used ChatGPT extensively during the preparation of this work, and he would like to thank the model GPT-5.6 Sol for pointing out the non-existence result of type $E8$."
+    "acknowledgments": "The author was supported by NSFC Grant No. 12225108 and the Shuimu Scholar Program in Tsinghua University. The author used ChatGPT extensively during the preparation of this work, and he would like to thank the model GPT-5.6 Sol for pointing out the non-existence result of type $E8$.",
+    "slug": "minimal-nilpotent-orbits-g2-f4-e8",
+    "keywords": [
+      "minimal nilpotent orbit closures",
+      "exceptional Lie algebras of types G2, F4 and E8",
+      "cotangent bundle affinization",
+      "quasi-affine varieties",
+      "adjoint varieties",
+      "tangent representations"
+    ]
   },
   {
     "arxiv_id": "2511.02179",
@@ -80,7 +118,17 @@
     "journal": "",
     "authorship": "without-ai",
     "acknowledgmentsPage": 3,
-    "acknowledgments": "We would like to thank Joel Kamnitzer, Peng Shan, and Pavel Shlykov for stimulating discussions and useful suggestions. Boming Jia was supported by NSFC Grant No. 12225108 and the Shuimu Scholar Program in Tsinghua University."
+    "acknowledgments": "We would like to thank Joel Kamnitzer, Peng Shan, and Pavel Shlykov for stimulating discussions and useful suggestions. Boming Jia was supported by NSFC Grant No. 12225108 and the Shuimu Scholar Program in Tsinghua University.",
+    "slug": "minimal-nilpotent-orbits-and-toric-varieties",
+    "keywords": [
+      "minimal nilpotent orbits",
+      "toric varieties",
+      "flat degenerations",
+      "equivariant cohomology",
+      "almost positive roots of type C",
+      "Stanley–Reisner rings",
+      "Gröbner bases"
+    ]
   },
   {
     "arxiv_id": "2501.12406",
@@ -98,7 +146,17 @@
     "display_abstract": "We first show the closure of the minimal nilpotent adjoint orbit $\\mathcal O_{\\min}^{D_n}$ in $\\mathfrak{so}_{2n}$ is isomorphic to the affinization of $T^*(SL_{n-1}/[P,P])$ where $P$ is the parabolic subgroup $P_{(1,1,n-3)}$ of $SL_{n-1}(\\mathbb C)$. Then we prove that the closure of the minimal nilpotent adjoint orbit $\\mathcal O_{\\min}^{E_6}$ of the complex simple Lie algebra $E_6$ is isomorphic to the affinization of $T^*(SL_4/P^u)$ where $P^u$ is the unipotent radical of the parabolic subgroup $P_{(2,2)}$ of $SL_4(\\mathbb C)$. In the end we will formulate a similar result for type $E_7$.",
     "authorship": "without-ai",
     "acknowledgmentsPage": 1,
-    "acknowledgments": "The author would like to deeply thank Shizhuo Yu for hosting him at the conference “Poisson Geometry and Cluster Algebras” in Nankai University. The author would also like to thank Sam Evens, Baohua Fu, Victor Ginzburg, Yu Li, Jie Liu, Zihang Liu, Peng Shan, Wenbin Yan for their useful suggestions and comments."
+    "acknowledgments": "The author would like to deeply thank Shizhuo Yu for hosting him at the conference “Poisson Geometry and Cluster Algebras” in Nankai University. The author would also like to thank Sam Evens, Baohua Fu, Victor Ginzburg, Yu Li, Jie Liu, Zihang Liu, Peng Shan, Wenbin Yan for their useful suggestions and comments.",
+    "slug": "minimal-nilpotent-orbits-d-e",
+    "keywords": [
+      "minimal nilpotent orbit closures",
+      "Lie algebras of types D and E",
+      "cotangent bundle affinization",
+      "parabolic subgroups",
+      "unipotent radicals",
+      "Joseph ideal",
+      "symplectic singularities"
+    ]
   },
   {
     "arxiv_id": "2310.14302",
@@ -114,7 +172,17 @@
     "journal": "",
     "authorship": "without-ai",
     "acknowledgmentsPage": 2,
-    "acknowledgments": "The author was supported by NSFC Grant No. 12225108 and the Shuimu Scholar Program in Tsinghua University. The author thanks Julia Feng for consistent support and encouragement, and thanks Vitaly Bergelson, Victor Ginzburg, Fanhao Kong, Pengcheng Li, Yanpeng Li, Yu Li, Jiang-Hua Lu, Quan Situ, Qingyu Ren, Nikolai Reshetikhin, Peng Shan, and Fang Yang for helpful suggestions and comments."
+    "acknowledgments": "The author was supported by NSFC Grant No. 12225108 and the Shuimu Scholar Program in Tsinghua University. The author thanks Julia Feng for consistent support and encouragement, and thanks Vitaly Bergelson, Victor Ginzburg, Fanhao Kong, Pengcheng Li, Yanpeng Li, Yu Li, Jiang-Hua Lu, Quan Situ, Qingyu Ren, Nikolai Reshetikhin, Peng Shan, and Fang Yang for helpful suggestions and comments.",
+    "slug": "highest-weight-varieties-and-narayana-numbers",
+    "keywords": [
+      "highest weight varieties",
+      "generalized Narayana numbers",
+      "Narayana polynomials",
+      "Hilbert series",
+      "Grassmannians",
+      "homogeneous coordinate rings",
+      "Weyl dimension formula"
+    ]
   },
   {
     "arxiv_id": "2112.08649",
@@ -132,6 +200,16 @@
     "display_abstract": "We show that the affine closure of $T^*(SL_n/U)$ has symplectic singularities, in the sense of Beauville. In the special case $n=3$, we show that the affine closure of $T^*(SL_3/U)$ is isomorphic to the closure of the minimal nilpotent adjoint orbit in $\\mathfrak{so}(8,\\mathbb C)$. Moreover, the quasi-classical Gelfand-Graev action of the Weyl group $W$ on the affine closure of $T^*(SL_3/U)$ can be identified with the restriction to the closure of the minimal nilpotent adjoint orbit of the triality action on $\\mathfrak{so}(8,\\mathbb C)$.",
     "authorship": "without-ai",
     "acknowledgmentsPage": 2,
-    "acknowledgments": "The author is grateful to both his doctorate advisor Victor Ginzburg and his postdoc advisor Peng Shan, for all their the encouragement, suggestions, and discussions. He would like to thank David Kazhdan, for the helpful correspondence containing statements related to the affine closure $\\overline{T^{*}(\\mathrm{SL}_{3}/U)}$, the minimal nilpotent orbit $\\mathcal{O}_{\\min}$ in $\\mathfrak{so}_{8}$ and the triality action. He would also like to thank Ana Balibanu, Sam Evens, Yu Li, Daniil Rudenko, Minh-Tam Trinh and the referee for their useful suggestions and comments."
+    "acknowledgments": "The author is grateful to both his doctorate advisor Victor Ginzburg and his postdoc advisor Peng Shan, for all their the encouragement, suggestions, and discussions. He would like to thank David Kazhdan, for the helpful correspondence containing statements related to the affine closure $\\overline{T^{*}(\\mathrm{SL}_{3}/U)}$, the minimal nilpotent orbit $\\mathcal{O}_{\\min}$ in $\\mathfrak{so}_{8}$ and the triality action. He would also like to thank Ana Balibanu, Sam Evens, Yu Li, Daniil Rudenko, Minh-Tam Trinh and the referee for their useful suggestions and comments.",
+    "slug": "affine-closure-cotangent-bundle-sl-n-u",
+    "keywords": [
+      "basic affine space",
+      "cotangent bundle affinization",
+      "symplectic singularities",
+      "Hamiltonian reduction",
+      "minimal nilpotent orbits",
+      "Gelfand–Graev action",
+      "triality in type D4"
+    ]
   }
 ]
