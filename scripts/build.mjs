@@ -23,6 +23,12 @@ function paper(p, isGithub = false) {
   const pdfPath = isGithub ? p.site_pdf ?? `papers/${path.basename(new URL(p.latest_pdf_url).pathname)}` : `papers/arxiv-${p.arxiv_id}.pdf`;
   const pdfFile = fs.readFileSync(path.join(root, pdfPath));
   if (pdfFile.subarray(0, 5).toString() !== '%PDF-') throw new Error(`Invalid PDF: ${pdfPath}`);
+  // Keep previously shared PDF URLs current, even when opened outside the homepage.
+  for (const alias of p.latest_pdf_aliases || []) {
+    if (!/^papers\/[\w.-]+\.pdf$/.test(alias)) throw new Error('Invalid PDF alias: ' + alias);
+    const file = path.join(root, alias);
+    if (!fs.existsSync(file) || !fs.readFileSync(file).equals(pdfFile)) fs.writeFileSync(file, pdfFile);
+  }
   const pdfHref = isGithub ? `${pdfPath}?v=${encodeURIComponent(p.version)}` : pdfPath;
   const pdf = label => a(pdfHref, label, ' type="application/pdf" target="_blank" rel="noopener"');
   let meta;
@@ -208,6 +214,9 @@ if(process.argv.includes('--standalone')) {
   const embeddedPdfs = {};
   // Keep archived PDFs in the offline copy without listing them on the homepage.
   for (const paper of github) {
+    for (const alias of paper.latest_pdf_aliases || []) {
+      embeddedPdfs[alias] = fs.readFileSync(path.join(root, alias)).toString('base64');
+    }
     for (const egg of paper.golden_eggs || []) {
       for (const pdfPath of egg.previous_paths || []) {
         embeddedPdfs[pdfPath] = fs.readFileSync(path.join(root, pdfPath)).toString('base64');
