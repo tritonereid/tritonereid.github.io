@@ -6,25 +6,32 @@
       "Astra 6.3"
     ],
     "status": "Research draft",
-    "abstract": "Let $G$ be a simply connected semisimple complex group. We compare the affinized cotangent bundle of $G/U$ with the affinization of $G\\times_U B$. On the first variety the symplectic leaves are indexed by intersections of root hyperplanes and nilpotent orbits in the corresponding Levi algebras. On the second, over the big cell, the same description holds with the hyperplanes replaced by root hypertori and their intersections taken one connected component at a time. Lusztig–Spaltenstein induction gives both closure orders.\n\nFor simple $G$ the reduced fixed locus of the right torus on the cotangent affinization is the subregular orbit closure. On a proper leaf closure it is the closure of the induced orbit. On either variety the right fixed scheme is nonreduced precisely at the fixed points singular in the ambient variety.\n\nFor a $G$-valued moment map with Semenov–Tian–Shansky target, the inverse image of the big cell has symplectic singularities if and only if the source has rational singularities and finitely many $T$-leaves. When the leaves over the big cell are algebraic, every interval of $T$-leaves is a product of an interval of symplectic leaves and a reversed Bruhat interval. For $\\mathrm{SL}_4$ the three orders have $8$, $17$ and $284$ elements.",
-    "abstract_tex_source": "Let $G$ be a simply connected semisimple complex group. We compare\nthe affinized cotangent bundle of $G/U$ with the affinization of\n$G\\times_U B$. On the first variety the symplectic leaves are\nindexed by intersections of root hyperplanes and nilpotent orbits\nin the corresponding Levi algebras. On the second, over the big\ncell, the same description holds with the hyperplanes replaced by\nroot hypertori and their intersections taken one connected component\nat a time. Lusztig--Spaltenstein induction gives both closure orders.\n\nFor simple $G$ the reduced fixed locus of the right torus on the\ncotangent affinization is the subregular orbit closure. On a proper\nleaf closure it is the closure of the induced orbit. On either\nvariety the right fixed scheme is nonreduced precisely at the fixed\npoints singular in the ambient variety.\n\nFor a $G$-valued moment map with Semenov--Tian--Shansky target,\nthe inverse image of the big cell\nhas symplectic singularities if and only if the source has rational\nsingularities and finitely many $T$-leaves. When the leaves over the big cell are algebraic,\nevery interval of $T$-leaves is a product of an interval of\nsymplectic leaves and a reversed Bruhat interval. For $\\SL_4$ the\nthree orders have $8$, $17$ and $284$ elements.",
+    "abstract": "Let a connected semisimple group act on a Poisson variety with a group-valued moment map. The inverse image of the big cell has symplectic singularities if and only if the variety has rational singularities and finitely many torus orbits of symplectic leaves. We compute the rank on every opposite Bruhat cell and describe the order of these orbits. Along a stable coisotropic subvariety of the identity fiber, the first term of the moment map gives an additive moment map on the normal cone.\n\nWe apply these results to the group, the unipotent variety, the Heisenberg double and the basic affine space. In the last case we compare the leaves of the two affinizations by replacing intersections of root hyperplanes with connected components of intersections of root hypertori. For a simple simply connected group the reduced right fixed locus on the cotangent affinization is the subregular orbit closure. On a proper leaf closure it is the closure of the induced orbit.",
+    "abstract_tex_source": "Let a connected semisimple group act on a Poisson variety with a\ngroup-valued moment map. The inverse image of the big cell has\nsymplectic singularities if and only if the variety has rational\nsingularities and finitely many torus orbits of symplectic leaves.\nWe compute the rank on every opposite Bruhat cell and describe\nthe order of these orbits. Along a stable coisotropic subvariety\nof the identity fiber, the first term of the moment map gives an\nadditive moment map on the normal cone.\n\nWe apply these results to the group, the unipotent variety, the\nHeisenberg double and the basic affine space. In the last case\nwe compare the leaves of the two affinizations by replacing\nintersections of root hyperplanes with connected components of\nintersections of root hypertori. For a simple simply connected\ngroup the reduced right fixed locus on the cotangent affinization\nis the subregular orbit closure. On a proper leaf closure it is\nthe closure of the induced orbit.",
     "github_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities",
-    "source_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/blob/main/leavesv4.tex",
-    "pdf_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/latest/download/leavesv4.pdf",
-    "latest_pdf_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/latest/download/leavesv4.pdf",
-    "latest_release_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/tag/v4",
-    "version_pdf_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/download/v4/leavesv4.pdf",
-    "version": "4",
+    "source_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/blob/main/leavesv5.tex",
+    "pdf_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/latest/download/leavesv5.pdf",
+    "latest_pdf_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/latest/download/leavesv5.pdf",
+    "latest_release_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/tag/v5",
+    "version_pdf_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/download/v5/leavesv5.pdf",
+    "version": "5",
     "date": "2026-12-22",
     "year": 2026,
-    "sha256": "8866482ef50f6f1c677373321027a65c8cfe11dd7cf2f01fe29d9497036415f3",
+    "sha256": "eeda0b72cadf27c7fa56784f81bf03b58613e58fd459ab5679e784b4ee125196",
     "verified_on": "2026-12-22",
-    "raw_pdf_url": "https://raw.githubusercontent.com/tritonereid/leaves-and-symplectic-singularities/main/leavesv4.pdf",
+    "raw_pdf_url": "https://raw.githubusercontent.com/tritonereid/leaves-and-symplectic-singularities/main/leavesv5.pdf",
     "release_matches_main_pdf": true,
     "latest_pdf_aliases": [
-      "papers/leavesv2.pdf"
+      "papers/leavesv2.pdf",
+      "papers/leavesv4.pdf"
     ],
     "previous_versions": [
+      {
+        "version": "4",
+        "pdf_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/download/v4/leavesv4.pdf",
+        "release_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/tag/v4",
+        "site_pdf": "papers/archive/leavesv4.pdf"
+      },
       {
         "version": "2",
         "pdf_url": "https://github.com/tritonereid/leaves-and-symplectic-singularities/releases/download/v2/leavesv2.pdf",
