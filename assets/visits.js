@@ -79,20 +79,37 @@
     }
   }
 
+  function showTotals(totals) {
+    last = { time: Date.now(), totals };
+    display(last, false);
+    try {
+      // Store only the public aggregates so another tab can recover them.
+      localStorage.setItem(cacheKey, JSON.stringify({ checkedAt: new Date(last.time).toISOString(), totals }));
+    } catch { /* Fresh totals are still visible. */ }
+  }
+
   async function update() {
     if (document.hidden || document.prerendering || pending) return;
     pending = true;
     const record = firstView;
     firstView = false;
     try {
-      // A lost POST response may already have counted. Only retry with a read.
-      const totals = await (record ? request(true).catch(() => request(false)) : request(false));
-      last = { time: Date.now(), totals };
-      display(last, false);
-      try {
-        // Store only the public aggregates so another tab can recover them.
-        localStorage.setItem(cacheKey, JSON.stringify({ checkedAt: new Date(last.time).toISOString(), totals }));
-      } catch { /* Fresh totals are still visible. */ }
+      if (!record) {
+        showTotals(await request(false));
+        return;
+      }
+
+      // Read immediately even if the visit write stalls. Send the write once.
+      let showedRecordedTotals = false;
+      const write = request(true).then(totals => {
+        showTotals(totals);
+        showedRecordedTotals = true;
+      });
+      const read = request(false).then(totals => {
+        if (!showedRecordedTotals) showTotals(totals);
+      });
+      const results = await Promise.allSettled([write, read]);
+      if (results.every(result => result.status === 'rejected')) display(last, true);
     } catch {
       display(last, true);
     } finally {

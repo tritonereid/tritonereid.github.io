@@ -130,7 +130,7 @@ function page({title, description, teaching = false, content, script = ''}) {
 ${teaching ? '' : profileHead + '\n'}<link rel="icon" href="data:,">
 <link rel="stylesheet" href="${base}assets/katex.min.css">
 <link rel="stylesheet" href="${base}assets/style.css?v=4">
-<script defer src="${base}assets/visits.js?v=5"></script>
+<script defer src="${base}assets/visits.js?v=6"></script>
 ${teaching ? '' : '<script defer src="assets/eggs.js"></script>\n'}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -207,7 +207,7 @@ if(process.argv.includes('--standalone')) {
   });
   css = css.replace(/,url\(data:font\/(?:woff|ttf);base64,[^)]+\) format\("(?:woff|truetype)"\)/g, '');
   let standalone = html.replace('<script defer src="assets/eggs.js"></script>', '')
-    .replace('<script defer src="assets/visits.js?v=5"></script>', '')
+    .replace('<script defer src="assets/visits.js?v=6"></script>', '')
     .replace(viewCounter, '')
     .replace('src="assets/doge.svg"', `src="data:image/svg+xml;base64,${fs.readFileSync(path.join(root,'assets/doge.svg')).toString('base64')}"`)
     .replace('href="teaching/"', 'href="https://tritonereid.github.io/teaching/"')
