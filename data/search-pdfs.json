@@ -25,9 +25,9 @@
     "sha256": "bcc45b1ea18ab137fb86e008235fa5c50e931b64018b217befadfaa3cc781be1"
   },
   "papers/type-a-isospectral-commuting-variety.pdf": {
-    "source": "papers/Type_A_Isospectral_Commuting_Variety-v1.0.3.pdf",
-    "input": "cc69363f02c4e6ee780504a621915ad078d4a5c87aff5413bff496b0328a8737",
-    "sha256": "27c75b7d1ef019cf704939b8d75b5e289a9d9dadb248ec0ba1ce8593ab942a99"
+    "source": "papers/Type_A_Isospectral_Commuting_Variety-v1.0.4.pdf",
+    "input": "b9156206736bda2a70d8fc7e3e9ddf6cb6afd4f7239b40b7c1b1f1ea6a20c0c4",
+    "sha256": "3ef394addc018843bd82aa34dbe53984d4d32887cb8a507b80eeb8e8fdc13df9"
   },
   "papers/principal-symbols-horospherical-spaces.pdf": {
     "source": "papers/principal-symbols-horospherical-spaces-v1.0.0.pdf",
