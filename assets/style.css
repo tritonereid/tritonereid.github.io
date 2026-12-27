@@ -34,6 +34,7 @@ h2 { margin: 0 0 17px; font-weight: normal; font-size: 29px; line-height: 1.35; 
 .section-heading h2 { margin-bottom: 12px; }
 .expand-all { border: 0; padding: 2px 0; background: none; color: var(--blue); cursor: pointer; white-space: nowrap; }
 .expand-all:hover { text-decoration: underline; text-underline-offset: 3px; }
+a.goose { color: inherit; text-decoration: none; padding: .2em; margin: -.2em; }
 .section-note { color: var(--muted); margin: -6px 0 21px; }
 .papers { padding: 0; margin: 0; list-style: none; counter-reset: paper; }
 .paper { position: relative; padding-left: 31px; margin: 0 0 29px; counter-increment: paper; }

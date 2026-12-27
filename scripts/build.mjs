@@ -61,7 +61,8 @@ function paper(p, isGithub = false) {
 }
 const policy = 'https://info.arxiv.org/help/moderation/index.html#policy-for-authors-use-of-generative-ai-language-tools';
 const githubGroups = [
-  {id:'drafts', list:'github-list', name:'Research drafts by Astra<span aria-hidden="true">&nbsp;🪿</span>',
+  // Screenshot of the Library of Congress edition at https://read.gov/aesop/091.html
+  {id:'drafts', list:'github-list', name:'Research drafts by Astra&nbsp;<a class="goose" href="assets/goose.png" target="_blank" rel="noopener" aria-label="The Goose &amp; the Golden Egg (image)">🪿</a>',
    // Count only the eggs shown next to each draft. Ties keep their order in the paper list.
    rows:github.filter(p => !p.editor)
      .sort((a,b) => (b.golden_eggs?.length ?? 0) - (a.golden_eggs?.length ?? 0)),
@@ -129,7 +130,7 @@ function page({title, description, teaching = false, content, script = ''}) {
 <meta name="description" content="${esc(description)}">
 ${teaching ? '' : profileHead + '\n'}<link rel="icon" href="data:,">
 <link rel="stylesheet" href="${base}assets/katex.min.css">
-<link rel="stylesheet" href="${base}assets/style.css?v=4">
+<link rel="stylesheet" href="${base}assets/style.css?v=5">
 <script defer src="${base}assets/visits.js?v=6"></script>
 ${teaching ? '' : '<script defer src="assets/eggs.js"></script>\n'}</head>
 <body>
@@ -212,7 +213,7 @@ if(process.argv.includes('--standalone')) {
     .replace('src="assets/doge.svg"', `src="data:image/svg+xml;base64,${fs.readFileSync(path.join(root,'assets/doge.svg')).toString('base64')}"`)
     .replace('href="teaching/"', 'href="https://tritonereid.github.io/teaching/"')
     .replace('<link rel="stylesheet" href="assets/katex.min.css">', `<style>${css}</style>`)
-    .replace('<link rel="stylesheet" href="assets/style.css?v=4">', `<style>${fs.readFileSync(path.join(root,'assets/style.css'),'utf8')}</style>`)
+    .replace('<link rel="stylesheet" href="assets/style.css?v=5">', `<style>${fs.readFileSync(path.join(root,'assets/style.css'),'utf8')}</style>`)
     .replace('src="assets/boming-jia.jpg"', `src="data:image/jpeg;base64,${fs.readFileSync(path.join(root,'assets/boming-jia.jpg')).toString('base64')}"`);
   const embeddedPdfs = {};
   // Use the unmodified release files for the portable offline edition.
@@ -256,9 +257,12 @@ if(process.argv.includes('--standalone')) {
     link.target = '_blank';
     link.rel = 'noopener';
   });
-  const photo = atob('${fs.readFileSync(path.join(root,'assets/cc0.jpg')).toString('base64')}');
-  const bytes = Uint8Array.from(photo, char => char.charCodeAt(0));
-  document.querySelector('.doge').href = URL.createObjectURL(new Blob([bytes], {type:'image/jpeg'}));
+  function embedImage(selector, type, data) {
+    const bytes = Uint8Array.from(atob(data), char => char.charCodeAt(0));
+    document.querySelector(selector).href = URL.createObjectURL(new Blob([bytes], {type}));
+  }
+  embedImage('.doge', 'image/jpeg', '${fs.readFileSync(path.join(root,'assets/cc0.jpg')).toString('base64')}');
+  embedImage('.goose', 'image/png', '${fs.readFileSync(path.join(root,'assets/goose.png')).toString('base64')}');
   source.remove();
 })();
 </script>`;
