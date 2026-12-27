@@ -54,6 +54,27 @@
       "opposite Bruhat cells",
       "basic affine space",
       "Heisenberg double"
+    ],
+    "golden_eggs": [
+      {
+        "path": "papers/4.pdf",
+        "file": "Symplectic_Leaves_over_the_Big_Cell.pdf",
+        "sha": "ca997d4cbc7c2d0231017e1f302ff29330438cb0",
+        "slug": "symplectic-leaves-over-the-big-cell",
+        "title": "Symplectic Leaves over the Big Cell",
+        "authors": [
+          "Astra 6.3"
+        ],
+        "keywords": [
+          "group-valued moment maps",
+          "torus orbits of symplectic leaves",
+          "big Bruhat cell",
+          "Bruhat order",
+          "Poisson actions",
+          "symplectic singularities",
+          "normal cones"
+        ]
+      }
     ]
   },
   {

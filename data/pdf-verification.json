@@ -3,7 +3,7 @@
   "scope": "GitHub Pages PDF inventory and standalone HTML.",
   "all_pdfs_same_site": true,
   "standalone_offline_verified": true,
-  "pdf_count": 31,
+  "pdf_count": 32,
   "pdfs": [
     {
       "path": "assets/Boming_Jia_CV.pdf",
@@ -86,6 +86,17 @@
       "verified_on": "2026-12-20",
       "embedded_offline_sha256_matches": true,
       "version": "v7"
+    },
+    {
+      "path": "papers/4.pdf",
+      "content_type": "application/pdf",
+      "bytes": 529828,
+      "sha256": "cb42ff3a0e76e6d8e3991b42718317ef21b9310bebb5bd5b76d4127c4bd9f876",
+      "pages": 12,
+      "pdf_title": "Symplectic Leaves over the Big Cell",
+      "source_url": "https://raw.githubusercontent.com/tritonereid/leaves-and-symplectic-singularities/main/golden-egg/Symplectic_Leaves_over_the_Big_Cell.pdf",
+      "verified_on": "2026-12-27",
+      "embedded_offline_sha256_matches": true
     },
     {
       "path": "papers/Type_A_Isospectral_Commuting_Variety-v1.0.4.pdf",
