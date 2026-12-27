@@ -34,6 +34,11 @@
     "input": "b9156206736bda2a70d8fc7e3e9ddf6cb6afd4f7239b40b7c1b1f1ea6a20c0c4",
     "sha256": "3ef394addc018843bd82aa34dbe53984d4d32887cb8a507b80eeb8e8fdc13df9"
   },
+  "papers/type-a-normality-via-tensor-covariants.pdf": {
+    "source": "papers/5-v23.pdf",
+    "input": "2505dc2e2ce4658f0ed37d0f22027f18b20fbf8b62a96081ebd08b835cbb2fdb",
+    "sha256": "73d7a30f26e0fb7df107ccb33e663bee544db28cbbb4ad34b0bcfb036f5b7809"
+  },
   "papers/principal-symbols-horospherical-spaces.pdf": {
     "source": "papers/principal-symbols-horospherical-spaces-v1.0.0.pdf",
     "input": "e84854bd92f91eef9792c1b3ce9bb3031d2ab8d1330633a9567f03322eaa10ea",

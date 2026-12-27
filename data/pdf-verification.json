@@ -3,7 +3,7 @@
   "scope": "GitHub Pages PDF inventory and standalone HTML.",
   "all_pdfs_same_site": true,
   "standalone_offline_verified": true,
-  "pdf_count": 32,
+  "pdf_count": 33,
   "pdfs": [
     {
       "path": "assets/Boming_Jia_CV.pdf",
@@ -95,6 +95,18 @@
       "pages": 12,
       "pdf_title": "Symplectic Leaves over the Big Cell",
       "source_url": "https://raw.githubusercontent.com/tritonereid/leaves-and-symplectic-singularities/main/golden-egg/Symplectic_Leaves_over_the_Big_Cell.pdf",
+      "verified_on": "2026-12-27",
+      "embedded_offline_sha256_matches": true
+    },
+    {
+      "path": "papers/5-v23.pdf",
+      "content_type": "application/pdf",
+      "bytes": 369838,
+      "sha256": "dec99ef1ab70ac4d18445e5b2ea27b0c92339389e9f669606bab85e356b6aac1",
+      "pages": 8,
+      "pdf_title": "Normality of the type A isospectral commuting variety",
+      "version": "v23",
+      "source_url": "https://raw.githubusercontent.com/tritonereid/type-a-isospectral-commuting-variety/main/golden-egg/Type_A_Normality_via_Tensor_Covariants_v23.pdf",
       "verified_on": "2026-12-27",
       "embedded_offline_sha256_matches": true
     },

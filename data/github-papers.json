@@ -225,6 +225,28 @@
       "affine Spaltenstein fibers",
       "BBASV specialization conjecture",
       "diagonal harmonics"
+    ],
+    "golden_eggs": [
+      {
+        "path": "papers/5-v23.pdf",
+        "file": "Type_A_Normality_via_Tensor_Covariants_v23.pdf",
+        "sha": "d7f379edfbcc97929d35e1656658da65b9fe2dc7",
+        "slug": "type-a-normality-via-tensor-covariants",
+        "title": "Normality of the type A isospectral commuting variety",
+        "authors": [
+          "Astra 6.3"
+        ],
+        "version": "23",
+        "keywords": [
+          "type A isospectral commuting variety",
+          "normality",
+          "tensor covariants",
+          "derived McKay correspondence",
+          "Hilbert scheme of points",
+          "Haiman’s polygraph",
+          "Procesi bundle"
+        ]
+      }
     ]
   },
   {
