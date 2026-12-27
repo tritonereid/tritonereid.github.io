@@ -1,8 +1,8 @@
 {
   "papers/leaves-and-symplectic-singularities.pdf": {
-    "source": "papers/leavesv5.pdf",
-    "input": "5ad8e338b730c1136efedc0ed0baf20a04398fba4b86996854c5f8b9dfadcb35",
-    "sha256": "6609bfcb9f71516faebb042e728cb50fd0fc762b1e4361867656cfac14366865"
+    "source": "papers/leavesv10.pdf",
+    "input": "db3f6997a913b61b99fecae7051fa738f201a4af95f870f4f3a0344cc8badb4e",
+    "sha256": "32e05503ff2a7c1ab001f618669a2d070a6f5c7608e8e9e01f19b6d9e86b9086"
   },
   "papers/isospectral-commuting-variety-and-affine-springer-fibers.pdf": {
     "source": "papers/fiberv101.pdf",
