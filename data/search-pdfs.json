@@ -30,9 +30,9 @@
     "sha256": "bcc45b1ea18ab137fb86e008235fa5c50e931b64018b217befadfaa3cc781be1"
   },
   "papers/type-a-isospectral-commuting-variety.pdf": {
-    "source": "papers/Type_A_Isospectral_Commuting_Variety-v1.0.4.pdf",
-    "input": "b9156206736bda2a70d8fc7e3e9ddf6cb6afd4f7239b40b7c1b1f1ea6a20c0c4",
-    "sha256": "3ef394addc018843bd82aa34dbe53984d4d32887cb8a507b80eeb8e8fdc13df9"
+    "source": "papers/Type_A_Isospectral_Commuting_Variety-v1.1.1.pdf",
+    "input": "4545f9ca1cc8ce5615ccbe224f56cd668691442b1c36c462cfb35a56dcf1822e",
+    "sha256": "a70418707506532853bbc060a0c59810268144c28c58951ccf18ba3b9f9b6736"
   },
   "papers/type-a-normality-via-tensor-covariants.pdf": {
     "source": "papers/5-v23.pdf",

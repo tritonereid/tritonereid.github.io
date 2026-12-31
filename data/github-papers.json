@@ -175,27 +175,33 @@
     ]
   },
   {
-    "title": "Normality of the type A isospectral commuting variety",
+    "title": "Normality of the isospectral commuting variety",
     "authors": [
       "Astra 6.3"
     ],
     "status": "Research draft",
-    "abstract": "We prove that the reduced isospectral commuting variety of type $A$ is normal. The coordinate ring of its scheme-theoretic fiber over the zero pair is the diagonal coinvariant ring. It follows that $\\mathrm{SL}_n$ acts trivially on the center of every block of the small quantum group of $\\mathfrak{sl}_n$ at a root of odd order $\\ell>n$ prime to $n$. The map of Bezrukavnikov, Boixeda Alvarez, Shan and Vasserot identifies this center with the extended affine Weyl group invariants in the cohomology of the corresponding affine Spaltenstein fiber. Before taking invariants we obtain the center of the category of weight-graded modules.",
-    "abstract_tex_source": "We prove that the reduced isospectral commuting variety of type~$A$ is normal.\nThe coordinate ring of its scheme-theoretic fiber over the zero pair\nis the diagonal coinvariant ring. It follows that $\\SL_n$ acts trivially on the center of\nevery block of the small quantum group of $\\mathfrak{sl}_n$ at a root\nof odd order $\\ell>n$ prime to $n$. The map of\nBezrukavnikov, Boixeda Alvarez, Shan and Vasserot identifies this center\nwith the extended affine Weyl group invariants in the cohomology of the\ncorresponding affine Spaltenstein fiber. Before taking invariants we\nobtain the center of the category of weight-graded modules.",
+    "abstract": "We prove that the isospectral commuting variety of a connected complex reductive group is normal if and only if every simple factor of its derived group is of type $A$. In type $A$ the diagonal class of a partial flag variety gives a coproduct on the parabolic invariants of the zero fiber ring. We identify the dual algebra with the invariant cohomology of an affine Spaltenstein fiber and with the corresponding block center of the small quantum group of $\\mathfrak{sl}_n$ at a root of odd order $\\ell>n$ prime to $n$.",
+    "abstract_tex_source": "We prove that the isospectral commuting variety of a connected complex\nreductive group is normal if and only if every simple factor of its\nderived group is of type $A$. In type $A$ the diagonal class of a\npartial flag variety gives a coproduct on the parabolic invariants\nof the zero fiber ring. We identify the dual algebra with the\ninvariant cohomology of an affine Spaltenstein fiber and with the\ncorresponding block center of the small quantum group of\n$\\mathfrak{sl}_n$ at a root of odd order $\\ell>n$ prime to $n$.",
     "github_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety",
     "source_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/blob/main/README.md",
     "pdf_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/latest/download/Type_A_Isospectral_Commuting_Variety.pdf",
     "latest_pdf_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/latest/download/Type_A_Isospectral_Commuting_Variety.pdf",
-    "latest_release_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/tag/v1.0.4",
-    "version_pdf_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/download/v1.0.4/Type_A_Isospectral_Commuting_Variety.pdf",
-    "version": "1.0.4",
-    "date": "2026-12-27",
+    "latest_release_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/tag/v1.1.1",
+    "version_pdf_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/download/v1.1.1/Type_A_Isospectral_Commuting_Variety.pdf",
+    "version": "1.1.1",
+    "date": "2026-12-31",
     "year": 2026,
-    "sha256": "a1386ba4e70f91e0df3f65d2d878b94438df96dedccdfa9cce984b6544d59aa9",
-    "verified_on": "2026-12-27",
+    "sha256": "ab2469405ebf548a24199b63423d6488c74515fc481d1e77e7732da13b4a3fc9",
+    "verified_on": "2026-12-31",
     "release_matches_main_pdf": true,
     "raw_pdf_url": "https://raw.githubusercontent.com/tritonereid/type-a-isospectral-commuting-variety/main/Type_A_Isospectral_Commuting_Variety.pdf",
     "previous_versions": [
+      {
+        "version": "1.0.4",
+        "pdf_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/download/v1.0.4/Type_A_Isospectral_Commuting_Variety.pdf",
+        "release_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/tag/v1.0.4",
+        "site_pdf": "papers/Type_A_Isospectral_Commuting_Variety-v1.0.4.pdf"
+      },
       {
         "version": "1.0.3",
         "pdf_url": "https://github.com/tritonereid/type-a-isospectral-commuting-variety/releases/download/v1.0.3/Type_A_Isospectral_Commuting_Variety.pdf",
@@ -215,16 +221,16 @@
         "site_pdf": "papers/Type_A_Isospectral_Commuting_Variety.pdf"
       }
     ],
-    "site_pdf": "papers/Type_A_Isospectral_Commuting_Variety-v1.0.4.pdf",
+    "site_pdf": "papers/Type_A_Isospectral_Commuting_Variety-v1.1.1.pdf",
     "keywords": [
-      "normality of the type A isospectral commuting variety",
-      "Haiman’s Gorenstein conjecture",
+      "normality of the isospectral commuting variety",
+      "complex reductive groups",
+      "type A",
       "diagonal coinvariants",
+      "partial flag varieties",
       "centers of small quantum groups",
       "affine Springer fibers",
-      "affine Spaltenstein fibers",
-      "BBASV specialization conjecture",
-      "diagonal harmonics"
+      "affine Spaltenstein fibers"
     ],
     "golden_eggs": [
       {
