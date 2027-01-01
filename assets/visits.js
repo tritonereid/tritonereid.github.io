@@ -6,14 +6,15 @@
   let firstView = true;
   let pending = false;
   let last = null;
-  const cacheKey = 'page-view-totals';
+  // Never read a cached yearly count as the lifetime total.
+  const cacheKey = 'page-view-totals-all';
 
   function beijingPeriods(time) {
     const local = new Date(time + 8 * 3600000);
     const day = local.toISOString().slice(0, 10);
     const daysSinceMonday = (local.getUTCDay() + 6) % 7;
     const monday = new Date(+local - daysSinceMonday * 86400000).toISOString().slice(0, 10);
-    return [day, monday, day.slice(0, 7), day.slice(0, 4)];
+    return [day, monday, day.slice(0, 7), 'all'];
   }
 
   function valid(totals) {
@@ -39,7 +40,7 @@
     const saved = snapshot ? beijingPeriods(snapshot.time) : [];
     const values = current.map((period, i) => period === saved[i] ? formatViews(snapshot.totals[i]) : '–');
     const approximate = stale && values.some(value => value !== '–');
-    counter.textContent = 'Views (D, W, M, Y) ' + (approximate ? '≈' : '=') + ' (' + values.join(', ') + ')';
+    counter.textContent = 'Views (D, W, M, All) ' + (approximate ? '≈' : '=') + ' (' + values.join(', ') + ')';
     if (approximate) counter.title = 'Last verified counts, ' + new Date(snapshot.time).toISOString();
     else if (!snapshot || values.every(value => value === '–')) counter.title = 'Counts temporarily unavailable';
     else counter.removeAttribute('title');
@@ -49,8 +50,7 @@
     try {
       const saved = JSON.parse(load());
       if (!saved || !valid(saved.totals)) return;
-      // Older tabs stored only the Beijing date.
-      const time = Date.parse(saved.checkedAt ?? saved.day + 'T00:00:00+08:00');
+      const time = Date.parse(saved.checkedAt);
       if (time > 0 && time <= Date.now() && (!last || time > last.time)) last = { time, totals: saved.totals };
     } catch { /* The snapshot or local storage may be unavailable. */ }
   }
@@ -70,8 +70,8 @@
         cache: 'no-store', signal: controller.signal
       });
       if (!response.ok) throw new Error('Counter unavailable');
-      const { D, W, M, Y } = await response.json();
-      const totals = [D, W, M, Y];
+      const { D, W, M, All } = await response.json();
+      const totals = [D, W, M, All];
       if (!valid(totals)) throw new Error('Invalid totals');
       return totals;
     } finally {

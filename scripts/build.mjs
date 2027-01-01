@@ -97,7 +97,7 @@ ${g.intro ? `  <p class="section-note">${g.intro}</p>\n` : ''}  <ol class="paper
 </section>`;
 }
 const visitSnapshot = JSON.parse(fs.readFileSync(path.join(root, 'data/visit-snapshot.json'), 'utf8'));
-const viewCounter = `<span id="visit-count" data-visit-snapshot="${esc(JSON.stringify(visitSnapshot))}" title="Last verified counts, ${esc(visitSnapshot.checkedAt)}">Views (D, W, M, Y) ≈ (${visitSnapshot.totals.join(', ')})</span>`;
+const viewCounter = `<span id="visit-count" data-visit-snapshot="${esc(JSON.stringify(visitSnapshot))}" title="Last verified counts, ${esc(visitSnapshot.checkedAt)}">Views (D, W, M, All) ≈ (${visitSnapshot.totals.join(', ')})</span>`;
 const name = 'Boming Jia <span class="chinese-name" lang="zh-Hans">贾博名</span>';
 const homeUrl = 'https://tritonereid.github.io/';
 const search = indexPapers({root, homeUrl, github, arxiv: dated});
@@ -131,7 +131,7 @@ function page({title, description, teaching = false, content, script = ''}) {
 ${teaching ? '' : profileHead + '\n'}<link rel="icon" href="data:,">
 <link rel="stylesheet" href="${base}assets/katex.min.css">
 <link rel="stylesheet" href="${base}assets/style.css?v=5">
-<script defer src="${base}assets/visits.js?v=6"></script>
+<script defer src="${base}assets/visits.js?v=7"></script>
 ${teaching ? '' : '<script defer src="assets/eggs.js"></script>\n'}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -208,7 +208,7 @@ if(process.argv.includes('--standalone')) {
   });
   css = css.replace(/,url\(data:font\/(?:woff|ttf);base64,[^)]+\) format\("(?:woff|truetype)"\)/g, '');
   let standalone = html.replace('<script defer src="assets/eggs.js"></script>', '')
-    .replace('<script defer src="assets/visits.js?v=6"></script>', '')
+    .replace('<script defer src="assets/visits.js?v=7"></script>', '')
     .replace(viewCounter, '')
     .replace('src="assets/doge.svg"', `src="data:image/svg+xml;base64,${fs.readFileSync(path.join(root,'assets/doge.svg')).toString('base64')}"`)
     .replace('href="teaching/"', 'href="https://tritonereid.github.io/teaching/"')
