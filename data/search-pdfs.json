@@ -10,9 +10,9 @@
     "sha256": "eaf9d5d9f72cfe5a1b7a00b6baf160fd3025e7db703056f7b788b85e0705c835"
   },
   "papers/isospectral-commuting-variety-and-affine-springer-fibers.pdf": {
-    "source": "papers/fiberv123.pdf",
-    "input": "0cc8ba77ee807dc6231c9d7214699507e8afba5995079c9d5c7f394b0660974b",
-    "sha256": "e35bb6b632baf439d0ba386db67fc043033af0184927a020ff0b3deaf6b5032b"
+    "source": "papers/fiberv129.pdf",
+    "input": "1feaea4f99677f2923392c4d760e589ced151d4f84ab9dcbd4cc9f044ca97c04",
+    "sha256": "a63da1d28aad9e3a6fe7b1ada03e14d73629bfa4f6e98f70617a059d19d10430"
   },
   "papers/zero-fiber-and-gordons-quotient.pdf": {
     "source": "papers/1.pdf",
